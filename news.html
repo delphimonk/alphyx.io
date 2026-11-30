@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market News | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a class="active" href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ═════════ MARKET STRIP ═════════ -->
+<div class="market-strip">
+  <div class="wrap">
+    <span class="strip-status"><span class="dot"></span>Market open</span>
+    <div class="ticker-track">
+      <span class="tick"><b>S&amp;P 500</b> 6,412.38 <span class="up">+0.62%</span></span>
+      <span class="tick"><b>Nasdaq</b> 21,086.17 <span class="up">+0.94%</span></span>
+      <span class="tick"><b>Dow</b> 44,903.52 <span class="down">−0.18%</span></span>
+      <span class="tick"><b>Russell 2000</b> 2,381.40 <span class="up">+1.12%</span></span>
+      <span class="tick"><b>10Y</b> 4.06% <span class="down">−3bp</span></span>
+      <span class="tick"><b>WTI</b> $68.41 <span class="down">−0.74%</span></span>
+      <span class="tick"><b>Gold</b> $2,948 <span class="up">+0.31%</span></span>
+      <span class="tick"><b>BTC</b> $96,210 <span class="up">+2.05%</span></span>
+    </div>
+    <span class="demo-tag" title="Placeholder figures until a market-data feed is connected">Demo data</span>
+  </div>
+</div>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>News</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">Market news · Updated continuously</p>
+        <h1>What's moving markets</h1>
+        <p>Headlines, earnings and macro, with the tickers that matter attached.</p>
+      </div>
+      <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+    </header>
+
+    <div class="grid">
+      <div>
+        <!-- Top stories -->
+        <section class="news-top" aria-label="Top stories">
+          <article class="card lead-story">
+            <div class="thumb" data-thumb="news-lead" data-dir="down"></div>
+            <div class="chip-row"><span class="breaking">Breaking</span><span class="tag">Macro</span></div>
+            <h2><a href="#">Treasury yields slip as jobless claims come in above expectations</a></h2>
+            <p>Initial claims rose to their highest level in three months, reinforcing bets on a rate cut at the next meeting. The 10-year yield fell 3 basis points.</p>
+            <div class="chip-row"><a class="chip" href="symbol.html?s=TLT">TLT <span class="up">+0.6%</span></a><a class="chip" href="symbol.html?s=SPY">SPY <span class="up">+0.6%</span></a></div>
+            <div class="meta"><span>10:14 AM ET</span><span class="sep"></span><span>Alphyx News Desk</span></div>
+          </article>
+          <div class="card side-stories">
+            <a href="#">
+              <div class="chip-row"><span class="tag">Earnings</span><span class="chip">TGT <span class="up">+5.1%</span></span></div>
+              <div class="t" style="margin-top:6px">Retailer lifts full-year outlook on stronger holiday traffic</div>
+              <div class="meta"><span>9:52 AM</span></div>
+            </a>
+            <a href="#">
+              <div class="chip-row"><span class="tag">Capital return</span><span class="chip">QCOM <span class="down">−0.4%</span></span></div>
+              <div class="t" style="margin-top:6px">Chipmaker announces $10B buyback alongside dividend increase</div>
+              <div class="meta"><span>9:31 AM</span></div>
+            </a>
+            <a href="#">
+              <div class="chip-row"><span class="tag">Healthcare</span><span class="chip">XBI <span class="up">+2.8%</span></span></div>
+              <div class="t" style="margin-top:6px">Biotech surges after phase 3 readout meets primary endpoint</div>
+              <div class="meta"><span>8:05 AM</span></div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Feed -->
+        <div class="section-head"><h2>Latest</h2><span class="muted" id="news-count" style="font-size:13px;color:var(--text-3)"></span></div>
+        <div class="filter-chips" role="group" aria-label="Filter news by category">
+          <button data-cat="all" aria-pressed="true">All</button>
+          <button data-cat="macro" aria-pressed="false">Macro</button>
+          <button data-cat="earnings" aria-pressed="false">Earnings</button>
+          <button data-cat="deals" aria-pressed="false">M&amp;A and deals</button>
+          <button data-cat="dividends" aria-pressed="false">Dividends</button>
+          <button data-cat="tech" aria-pressed="false">Tech</button>
+          <button data-cat="energy" aria-pressed="false">Energy</button>
+          <button data-cat="crypto" aria-pressed="false">Crypto</button>
+          <button data-cat="ratings" aria-pressed="false">Rating changes</button>
+        </div>
+
+        <section class="card">
+          <ul class="timeline" id="news-feed">
+            <li class="day-label">Today · Monday, Nov 30</li>
+            <li class="tl-item" data-cat="macro"><time>10:14</time><div><h3><a href="#">Treasury yields slip as jobless claims come in above expectations</a></h3><div class="meta"><a class="chip" href="symbol.html?s=TLT">TLT</a><span class="tag">Macro</span></div></div></li>
+            <li class="tl-item" data-cat="ratings"><time>10:02</time><div><h3><a href="symbol.html?s=SCHW#ratings">Alphyx Rating upgraded to Strong Buy on improving revisions</a></h3><p>Revisions grade moved from B to A− after six upward estimate changes in two weeks.</p><div class="meta"><a class="chip" href="symbol.html?s=SCHW">SCHW <span class="up">+1.1%</span></a><span class="tag">Rating change</span><span class="premium-badge">Pro</span></div></div></li>
+            <li class="tl-item" data-cat="earnings"><time>09:52</time><div><h3><a href="#">Retailer lifts full-year outlook on stronger holiday traffic, shares climb premarket</a></h3><p>Comparable sales rose ahead of guidance; management raised its EPS range for the year.</p><div class="meta"><a class="chip" href="symbol.html?s=TGT">TGT <span class="up">+5.1%</span></a><span class="tag">Earnings</span></div></div></li>
+            <li class="tl-item" data-cat="dividends"><time>09:31</time><div><h3><a href="#">Chipmaker announces $10B buyback alongside dividend increase</a></h3><div class="meta"><a class="chip" href="symbol.html?s=QCOM">QCOM <span class="down">−0.4%</span></a><span class="tag">Dividends</span></div></div></li>
+            <li class="tl-item" data-cat="tech"><time>09:12</time><div><h3><a href="#">Cloud provider expands custom accelerator program with two new design partners</a></h3><div class="meta"><a class="chip" href="symbol.html?s=AVGO">AVGO <span class="up">+1.8%</span></a><a class="chip" href="symbol.html?s=MRVL">MRVL <span class="up">+3.2%</span></a><span class="tag">Tech</span></div></div></li>
+            <li class="tl-item" data-cat="energy"><time>08:47</time><div><h3><a href="#">Oil extends decline on inventory build; energy names lag at the open</a></h3><div class="meta"><a class="chip" href="symbol.html?s=XLE">XLE <span class="down">−0.9%</span></a><a class="chip" href="symbol.html?s=XOM">XOM <span class="down">−0.8%</span></a><span class="tag">Energy</span></div></div></li>
+            <li class="tl-item" data-cat="deals"><time>08:20</time><div><h3><a href="#">Software maker agrees to be acquired by private equity firm at 28% premium</a></h3><p>The all-cash deal is expected to close in the first half of next year, pending shareholder approval.</p><div class="meta"><span class="tag">M&amp;A</span></div></div></li>
+            <li class="tl-item" data-cat="crypto"><time>07:58</time><div><h3><a href="#">Bitcoin climbs past $96,000 as spot ETF inflows resume</a></h3><div class="meta"><a class="chip" href="symbol.html?s=IBIT">IBIT <span class="up">+2.0%</span></a><span class="tag">Crypto</span></div></div></li>
+            <li class="tl-item" data-cat="earnings"><time>07:30</time><div><h3><a href="#">Earnings this week: four large-cap tech reports to watch</a></h3><div class="meta"><a class="chip" href="symbol.html?s=CRM">CRM</a><a class="chip" href="symbol.html?s=CRWD">CRWD</a><a class="chip" href="symbol.html?s=AVGO">AVGO</a><span class="tag">Earnings</span></div></div></li>
+
+            <li class="day-label">Friday, Nov 27</li>
+            <li class="tl-item" data-cat="macro"><time>16:05</time><div><h3><a href="#">Stocks close higher in shortened holiday session; small caps lead</a></h3><div class="meta"><a class="chip" href="symbol.html?s=IWM">IWM <span class="up">+1.1%</span></a><span class="tag">Macro</span></div></div></li>
+            <li class="tl-item" data-cat="ratings"><time>14:40</time><div><h3><a href="symbol.html?s=LULU#ratings">Alphyx Rating cut to Hold as momentum and revisions weaken</a></h3><div class="meta"><a class="chip" href="symbol.html?s=LULU">LULU <span class="down">−1.0%</span></a><span class="tag">Rating change</span><span class="premium-badge">Pro</span></div></div></li>
+            <li class="tl-item" data-cat="dividends"><time>11:18</time><div><h3><a href="#">REIT raises monthly dividend for the 130th time since listing</a></h3><div class="meta"><a class="chip" href="symbol.html?s=O">O <span class="up">+0.2%</span></a><span class="tag">Dividends</span></div></div></li>
+            <li class="tl-item" data-cat="deals"><time>09:02</time><div><h3><a href="#">Regional lenders announce all-stock merger creating a top-20 U.S. bank</a></h3><div class="meta"><span class="tag">M&amp;A</span></div></div></li>
+          </ul>
+          <div style="padding:14px 18px;border-top:1px solid var(--line);text-align:center">
+            <button class="btn btn-outline" type="button">Load more</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head"><h3>Market movers</h3><a href="screener.html">Screener ↗</a></div>
+          <div class="tabs" data-tabs="movers" role="tablist" style="padding:0 12px;margin:0">
+            <button role="tab" data-tab="gainers" aria-selected="true">Gainers</button>
+            <button role="tab" data-tab="losers" aria-selected="false">Losers</button>
+            <button role="tab" data-tab="active" aria-selected="false">Most active</button>
+          </div>
+          <div class="card-body">
+            <table class="q-table movers" data-panel="movers:gainers">
+              <tr><td><b>TGT</b><span>Target</span></td><td class="num">$148.20</td><td class="chg"><span class="pill-chg up">+5.12%</span></td></tr>
+              <tr><td><b>PLTR</b><span>Palantir</span></td><td class="num">$152.08</td><td class="chg"><span class="pill-chg up">+3.44%</span></td></tr>
+              <tr><td><b>MRVL</b><span>Marvell</span></td><td class="num">$96.48</td><td class="chg"><span class="pill-chg up">+3.20%</span></td></tr>
+              <tr><td><b>ANET</b><span>Arista</span></td><td class="num">$128.44</td><td class="chg"><span class="pill-chg up">+2.31%</span></td></tr>
+            </table>
+            <table class="q-table movers" data-panel="movers:losers" hidden>
+              <tr><td><b>RIVN</b><span>Rivian</span></td><td class="num">$13.42</td><td class="chg"><span class="pill-chg down">−2.60%</span></td></tr>
+              <tr><td><b>TSLA</b><span>Tesla</span></td><td class="num">$341.67</td><td class="chg"><span class="pill-chg down">−1.35%</span></td></tr>
+              <tr><td><b>LULU</b><span>Lululemon</span></td><td class="num">$182.33</td><td class="chg"><span class="pill-chg down">−1.04%</span></td></tr>
+              <tr><td><b>CRM</b><span>Salesforce</span></td><td class="num">$248.17</td><td class="chg"><span class="pill-chg down">−0.90%</span></td></tr>
+            </table>
+            <table class="q-table movers" data-panel="movers:active" hidden>
+              <tr><td><b>NVDA</b><span>212M shares</span></td><td class="num">$184.20</td><td class="chg"><span class="pill-chg up">+1.92%</span></td></tr>
+              <tr><td><b>TSLA</b><span>98M shares</span></td><td class="num">$341.67</td><td class="chg"><span class="pill-chg down">−1.35%</span></td></tr>
+              <tr><td><b>PLTR</b><span>74M shares</span></td><td class="num">$152.08</td><td class="chg"><span class="pill-chg up">+3.44%</span></td></tr>
+              <tr><td><b>AAPL</b><span>51M shares</span></td><td class="num">$236.51</td><td class="chg"><span class="pill-chg up">+0.28%</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>Economic calendar</h3><a href="#">Week ↗</a></div>
+          <div class="card-body">
+            <table class="q-table econ">
+              <tr><td>Tue</td><td><b>JOLTS job openings</b><span class="impact m"><i></i><i></i><i></i></span><span>Prior 7.2M · Est. 7.1M</span></td></tr>
+              <tr><td>Wed</td><td><b>ISM services PMI</b><span class="impact m"><i></i><i></i><i></i></span><span>Prior 52.4 · Est. 52.0</span></td></tr>
+              <tr><td>Thu</td><td><b>Initial jobless claims</b><span class="impact"><i></i><i></i><i></i></span><span>Prior 231K · Est. 228K</span></td></tr>
+              <tr><td>Fri</td><td><b>Nonfarm payrolls</b><span class="impact h"><i></i><i></i><i></i></span><span>Prior 143K · Est. 160K</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="card newsletter">
+          <h3>The Alphyx Open <span class="arrow">↗</span></h3>
+          <p>The five stories that matter before the bell, every weekday at 7 AM ET.</p>
+          <form onsubmit="event.preventDefault()">
+            <input class="num-input" type="email" placeholder="you@example.com" aria-label="Email address">
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Category filter for the news timeline; hides day labels with no visible items
+  (() => {
+    const items = [...document.querySelectorAll("#news-feed .tl-item")];
+    const labels = [...document.querySelectorAll("#news-feed .day-label")];
+    const count = document.getElementById("news-count");
+    function apply(cat) {
+      let n = 0;
+      items.forEach((it) => { it.hidden = cat !== "all" && it.dataset.cat !== cat; if (!it.hidden) n++; });
+      labels.forEach((lb) => {
+        let el = lb.nextElementSibling, any = false;
+        while (el && !el.classList.contains("day-label")) { if (!el.hidden) any = true; el = el.nextElementSibling; }
+        lb.hidden = !any;
+      });
+      count.textContent = `${n} ${n === 1 ? "story" : "stories"}`;
+    }
+    document.querySelectorAll("[data-cat]").forEach((b) => {
+      if (b.tagName !== "BUTTON") return;
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chips [data-cat]").forEach((o) => o.setAttribute("aria-pressed", o === b));
+        apply(b.dataset.cat);
+      });
+    });
+    // news.html#earnings opens with that category selected
+    const fromHash = location.hash && document.querySelector(`.filter-chips [data-cat="${CSS.escape(location.hash.slice(1))}"]`);
+    fromHash ? fromHash.click() : apply("all");
+  })();
+</script>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="#">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

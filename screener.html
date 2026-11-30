@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Screener | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a class="active" href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ═════════ MARKET STRIP ═════════ -->
+<div class="market-strip">
+  <div class="wrap">
+    <span class="strip-status"><span class="dot"></span>Market open</span>
+    <div class="ticker-track">
+      <span class="tick"><b>S&amp;P 500</b> 6,412.38 <span class="up">+0.62%</span></span>
+      <span class="tick"><b>Nasdaq</b> 21,086.17 <span class="up">+0.94%</span></span>
+      <span class="tick"><b>Dow</b> 44,903.52 <span class="down">−0.18%</span></span>
+      <span class="tick"><b>Russell 2000</b> 2,381.40 <span class="up">+1.12%</span></span>
+      <span class="tick"><b>10Y</b> 4.06% <span class="down">−3bp</span></span>
+      <span class="tick"><b>WTI</b> $68.41 <span class="down">−0.74%</span></span>
+      <span class="tick"><b>Gold</b> $2,948 <span class="up">+0.31%</span></span>
+      <span class="tick"><b>BTC</b> $96,210 <span class="up">+2.05%</span></span>
+    </div>
+    <span class="demo-tag" title="Placeholder figures until a market-data feed is connected">Demo data</span>
+  </div>
+</div>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Screeners</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">Alphyx Ratings · Screener</p>
+        <h1 id="scr-name">Top-rated stocks</h1>
+        <p>Filter by rating, factor grades and fundamentals. Click any column to sort.</p>
+      </div>
+      <div class="sym-actions">
+        <button class="btn btn-outline" id="scr-export" type="button">Export CSV</button>
+        <a class="btn btn-primary" href="#">Save screen</a>
+      </div>
+    </header>
+
+    <div class="presets" role="group" aria-label="Preset screens">
+      <button class="preset" data-preset="top" aria-pressed="true"><b>Top-rated stocks</b><span>Alphyx Rating 4.5+</span></button>
+      <button class="preset" data-preset="growth" aria-pressed="false"><b>Top growth</b><span>Growth A− or better</span></button>
+      <button class="preset" data-preset="value" aria-pressed="false"><b>Undervalued quality</b><span>Value B− or better, P/E ≤ 20</span></button>
+      <button class="preset" data-preset="dividend" aria-pressed="false"><b>Yield with safety</b><span>Yield 2.5%+, rated Hold or better</span></button>
+      <button class="preset" data-preset="momentum" aria-pressed="false"><b>Momentum leaders</b><span>Momentum A− or better</span></button>
+      <button class="preset" data-preset="avoid" aria-pressed="false"><b>Stocks to avoid</b><span>Rated Sell or Strong Sell</span></button>
+    </div>
+
+    <div class="scr-grid">
+      <!-- Filters -->
+      <details class="card filters" open>
+        <summary class="card-head"><h3>Filters</h3><span class="toggle-hint" style="font-size:13px;color:var(--teal);font-weight:600">Show / hide</span></summary>
+        <form id="filters-form">
+          <div class="filter-group">
+            <label for="f-q">Symbol or name</label>
+            <input class="num-input" id="f-q" name="q" type="search" placeholder="e.g. AVGO">
+          </div>
+          <div class="filter-group">
+            <fieldset>
+              <legend>Sector</legend>
+              <div class="seg">
+                <label><input type="checkbox" name="sector" value="Technology"><span>Tech</span></label>
+                <label><input type="checkbox" name="sector" value="Communication"><span>Comms</span></label>
+                <label><input type="checkbox" name="sector" value="Consumer"><span>Consumer</span></label>
+                <label><input type="checkbox" name="sector" value="Financials"><span>Financials</span></label>
+                <label><input type="checkbox" name="sector" value="Healthcare"><span>Healthcare</span></label>
+                <label><input type="checkbox" name="sector" value="Energy"><span>Energy</span></label>
+                <label><input type="checkbox" name="sector" value="Industrials"><span>Industrials</span></label>
+                <label><input type="checkbox" name="sector" value="Real Estate"><span>Real Estate</span></label>
+                <label><input type="checkbox" name="sector" value="Utilities"><span>Utilities</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="filter-group">
+            <label for="f-cap">Market cap</label>
+            <select class="select" id="f-cap" name="cap">
+              <option value="">Any</option>
+              <option value="mega">Mega ($200B+)</option>
+              <option value="large">Large ($10B – $200B)</option>
+              <option value="mid">Mid ($2B – $10B)</option>
+              <option value="small">Small (under $2B)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="f-rating">Alphyx Rating</label>
+            <select class="select" id="f-rating" name="rating">
+              <option value="">Any</option>
+              <option value="4.5">Strong Buy</option>
+              <option value="3.5">Buy or better</option>
+              <option value="2.5">Hold or better</option>
+            </select>
+            <input type="hidden" name="ratingMax" value="">
+          </div>
+          <div class="filter-group">
+            <label for="f-factor">Factor grade</label>
+            <div class="range-pair" style="grid-template-columns:1fr 1fr">
+              <select class="select" id="f-factor" name="factor" aria-label="Factor">
+                <option value="">Any factor</option>
+                <option value="0">Growth</option>
+                <option value="1">Profitability</option>
+                <option value="2">Valuation</option>
+                <option value="3">Momentum</option>
+                <option value="4">Revisions</option>
+              </select>
+              <select class="select" name="minGrade" aria-label="Minimum grade">
+                <option value="0">Any grade</option>
+                <option value="11">A− or better</option>
+                <option value="8">B− or better</option>
+                <option value="5">C− or better</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="range-pair">
+              <div><label for="f-pe" style="font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">Max P/E</label><input class="num-input" id="f-pe" name="peMax" type="number" min="0" step="1" placeholder="Any"></div>
+              <span></span>
+              <div><label for="f-yld" style="font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">Min yield %</label><input class="num-input" id="f-yld" name="yieldMin" type="number" min="0" step="0.5" placeholder="Any"></div>
+            </div>
+          </div>
+          <div class="filters-foot">
+            <button class="btn btn-outline" type="reset">Clear all</button>
+          </div>
+        </form>
+      </details>
+
+      <!-- Results -->
+      <section class="card" aria-live="polite">
+        <div class="results-bar">
+          <div><b id="scr-count">—</b> <span class="muted" id="scr-sort">· sorted by Alphyx Rating</span></div>
+          <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+        </div>
+        <div class="table-scroll">
+          <table class="scr-table">
+            <thead>
+              <tr>
+                <th class="l" data-key="s"><button>Symbol</button></th>
+                <th data-key="px"><button>Price</button></th>
+                <th data-key="chg"><button>1D</button></th>
+                <th data-key="cap"><button>Mkt cap</button></th>
+                <th data-key="pe"><button>P/E</button></th>
+                <th data-key="yld"><button>Yield</button></th>
+                <th data-key="score" aria-sort="descending"><button>Alphyx Rating</button></th>
+                <th data-key="g0" title="Growth"><button>Gro.</button></th>
+                <th data-key="g1" title="Profitability"><button>Prof.</button></th>
+                <th data-key="g2" title="Valuation"><button>Val.</button></th>
+                <th data-key="g3" title="Momentum"><button>Mom.</button></th>
+                <th data-key="g4" title="Revisions"><button>Rev.</button></th>
+              </tr>
+            </thead>
+            <tbody id="scr-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/stocks.js"></script>
+<script src="assets/screener.js"></script>
+</body>
+</html>

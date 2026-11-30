@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alphyx Ratings | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a class="active" href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Alphyx Ratings</span></nav>
+
+    <!-- Hero -->
+    <section class="hero rt-hero" aria-labelledby="rt-title">
+      <svg class="hero-arrow" viewBox="0 0 300 300" aria-hidden="true">
+        <path d="M20 300 L260 60 M120 40 H280 V200" stroke="#1d3446" stroke-width="56" fill="none"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Alphyx Ratings · Quantitative</p>
+        <h1 id="rt-title">Five factors. One score. No narrative.</h1>
+        <p class="dek">Every stock we cover gets a score from 1 to 5, built only from the numbers: growth, profitability, valuation, momentum and analyst revisions, each graded against its own sector.</p>
+        <div class="chip-row">
+          <a class="btn btn-primary" href="#how">How it works</a>
+          <a class="btn btn-ghost" href="screener.html">Screen by rating ↗</a>
+        </div>
+      </div>
+      <div class="rt-sample" aria-label="Example rating for AVGO">
+        <div class="rt-sample-top">
+          <div><span class="sym">AVGO</span><span class="nm">Broadcom Inc.</span></div>
+          <span class="rating r-strong-buy">Strong Buy</span>
+        </div>
+        <div class="rt-score"><b>4.82</b><span>/ 5</span></div>
+        <div class="scale" aria-hidden="true">
+          <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i>
+          <span class="marker" style="left:95.5%"></span>
+        </div>
+        <div class="scale-labels" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <div class="grades">
+          <div class="grade"><b class="g-a">A</b>Growth</div>
+          <div class="grade"><b class="g-a">A+</b>Profit</div>
+          <div class="grade"><b class="g-d">D+</b>Value</div>
+          <div class="grade"><b class="g-a">A−</b>Mom.</div>
+          <div class="grade"><b>B+</b>Rev.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:8px">
+      <div>
+        <!-- Scale -->
+        <div class="section-head"><h2>The rating scale</h2><span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span></div>
+        <div class="card rt-bands">
+          <div class="band"><span class="rating r-strong-buy">Strong Buy</span><b>4.50 – 5.00</b><span class="share"><i style="width:6%"></i></span><small>6% of stocks</small></div>
+          <div class="band"><span class="rating r-buy">Buy</span><b>3.50 – 4.49</b><span class="share"><i style="width:22%"></i></span><small>22% of stocks</small></div>
+          <div class="band"><span class="rating r-hold">Hold</span><b>2.50 – 3.49</b><span class="share"><i style="width:44%"></i></span><small>44% of stocks</small></div>
+          <div class="band"><span class="rating r-sell">Sell</span><b>1.50 – 2.49</b><span class="share"><i style="width:20%"></i></span><small>20% of stocks</small></div>
+          <div class="band"><span class="rating r-strong-sell">Strong Sell</span><b>1.00 – 1.49</b><span class="share"><i style="width:8%"></i></span><small>8% of stocks</small></div>
+        </div>
+        <p class="rt-note">Strong Buy is deliberately rare. Most stocks sit in Hold, which means the numbers don't argue strongly either way.</p>
+
+        <!-- Factors -->
+        <div class="section-head" id="how"><h2>How the score is built</h2></div>
+        <div class="factors">
+          <article class="card factor"><span class="f-n">01</span><h3>Growth</h3><p>Revenue, earnings and cash-flow growth, both trailing and forward, compared with sector peers.</p></article>
+          <article class="card factor"><span class="f-n">02</span><h3>Profitability</h3><p>Margins, returns on capital and cash conversion. Rewards businesses that turn sales into cash.</p></article>
+          <article class="card factor"><span class="f-n">03</span><h3>Valuation</h3><p>Earnings, sales and cash-flow multiples against the sector and the stock's own history.</p></article>
+          <article class="card factor"><span class="f-n">04</span><h3>Momentum</h3><p>Price performance over 3, 6 and 12 months relative to the sector, net of the latest month.</p></article>
+          <article class="card factor"><span class="f-n">05</span><h3>Revisions</h3><p>The direction and breadth of analyst estimate changes over the last 90 days.</p></article>
+          <article class="card factor f-sum"><span class="f-n">=</span><h3>Alphyx Rating</h3><p>Each factor is graded A+ to F within its sector, then combined into one score and refreshed every trading day.</p></article>
+        </div>
+
+        <!-- By sector -->
+        <div class="section-head"><h2>Ratings by sector</h2><a href="screener.html">Full screener ↗</a></div>
+        <div class="tabs" id="rt-sectors" role="tablist" aria-label="Sector"></div>
+        <div class="card" style="overflow-x:auto">
+          <table class="rt-table">
+            <thead><tr><th scope="col">Symbol</th><th scope="col">Rating</th><th scope="col">Growth</th><th scope="col">Profit</th><th scope="col">Value</th><th scope="col">Mom.</th><th scope="col">Rev.</th></tr></thead>
+            <tbody id="rt-rows"></tbody>
+          </table>
+        </div>
+
+        <!-- Changes -->
+        <div class="section-head"><h2>Recent rating changes</h2><span class="premium-badge">Real time with Edge</span></div>
+        <div class="card" style="overflow-x:auto">
+          <table class="rt-table rt-changes">
+            <thead><tr><th scope="col">Symbol</th><th scope="col">Change</th><th scope="col">What moved</th><th scope="col">Date</th></tr></thead>
+            <tbody>
+              <tr><td><a href="symbol.html?s=SCHW"><b>SCHW</b><span>Charles Schwab</span></a></td><td><span class="rating r-buy">Buy</span><span class="to up">→</span><span class="rating r-strong-buy">Strong Buy</span></td><td>Revisions up to A</td><td class="dt">Nov 30</td></tr>
+              <tr><td><a href="symbol.html?s=UNH"><b>UNH</b><span>UnitedHealth</span></a></td><td><span class="rating r-buy">Buy</span><span class="to down">→</span><span class="rating r-hold">Hold</span></td><td>Momentum down to F</td><td class="dt">Nov 30</td></tr>
+              <tr><td><a href="symbol.html?s=GE"><b>GE</b><span>GE Aerospace</span></a></td><td><span class="rating r-buy">Buy</span><span class="to up">→</span><span class="rating r-strong-buy">Strong Buy</span></td><td>Growth up to A</td><td class="dt">Nov 27</td></tr>
+              <tr><td><a href="symbol.html?s=CAT"><b>CAT</b><span>Caterpillar</span></a></td><td><span class="rating r-hold">Hold</span><span class="to up">→</span><span class="rating r-buy">Buy</span></td><td>Momentum up to A−</td><td class="dt">Nov 27</td></tr>
+              <tr><td><a href="symbol.html?s=RIVN"><b>RIVN</b><span>Rivian</span></a></td><td><span class="rating r-hold">Hold</span><span class="to down">→</span><span class="rating r-sell">Sell</span></td><td>Profitability down to F</td><td class="dt">Nov 26</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card lookup">
+          <div class="card-head"><h3>Look up a rating</h3></div>
+          <div class="card-body">
+            <form id="rt-form" autocomplete="off">
+              <input class="select" id="rt-q" list="rt-list" placeholder="Symbol, e.g. NVDA" aria-label="Symbol">
+              <datalist id="rt-list"></datalist>
+              <button class="btn btn-primary" type="submit">Look up</button>
+            </form>
+            <div id="rt-result" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <div class="promo">
+          <p class="eyebrow" style="color:var(--teal-bright)">Alphyx Pro</p>
+          <h3>Ratings and grades for 6,000+ stocks.</h3>
+          <ul>
+            <li>Every rating, not just the top list</li>
+            <li>All five factor grades with history</li>
+            <li>Daily rating-change digest</li>
+          </ul>
+          <a class="btn btn-primary" href="pricing.html">Try 14 days free</a>
+        </div>
+
+        <section class="card">
+          <div class="card-head"><h3>What ratings are not</h3></div>
+          <div class="card-body rt-not">
+            <p>Ratings are a starting point for research, not a recommendation to buy or sell. They don't know about news that hasn't reached the numbers yet, and a stock can be rated Strong Buy and still fall.</p>
+            <p>Read the analysis, check the disclosures, and consider your own situation. <a href="pricing.html#top">Questions about ratings ↗</a></p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/stocks.js"></script>
+<script>
+  // Ratings by sector + lookup, built from the shared sample data in stocks.js
+  (() => {
+    const sectors = ["All", ...new Set(STOCKS.map((s) => s.sec))];
+    const tabs = document.getElementById("rt-sectors");
+    const rows = document.getElementById("rt-rows");
+    const pct = (score) => ((score - 1) / 4) * 100;
+
+    function row(st) {
+      const [lbl, cls] = ratingLabel(st.score);
+      return `<tr><td><a href="symbol.html?s=${st.s}"><b>${st.s}</b><span>${st.n}</span></a></td>
+        <td><span class="rating ${cls}">${lbl}</span><span class="sc">${st.score.toFixed(2)}</span></td>
+        ${st.g.map((g) => `<td class="grade"><b class="${gradeClass(g)}">${pretty(g)}</b></td>`).join("")}</tr>`;
+    }
+    function show(sec) {
+      [...tabs.children].forEach((b) => b.setAttribute("aria-selected", b.dataset.sec === sec));
+      const list = STOCKS.filter((s) => sec === "All" || s.sec === sec).sort((a, b) => b.score - a.score).slice(0, 8);
+      rows.innerHTML = list.map(row).join("");
+    }
+    tabs.innerHTML = sectors.map((s) => `<button role="tab" data-sec="${s}" aria-selected="false">${s}</button>`).join("");
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.sec); });
+    show("All");
+
+    // Lookup
+    document.getElementById("rt-list").innerHTML = STOCKS.map((s) => `<option value="${s.s}">${s.n}</option>`).join("");
+    const out = document.getElementById("rt-result");
+    function lookup(q) {
+      q = q.trim().toUpperCase();
+      if (!q) { out.innerHTML = ""; return; }
+      const st = STOCKS.find((s) => s.s === q) || STOCKS.find((s) => s.n.toUpperCase().includes(q));
+      if (!st) { out.innerHTML = `<p class="rt-miss">No rating for “${q.replace(/[<>&"]/g, "")}” in the sample data.</p>`; return; }
+      const [lbl, cls] = ratingLabel(st.score);
+      out.innerHTML = `<div class="rt-found">
+        <div class="rt-sample-top"><div><span class="sym">${st.s}</span><span class="nm">${st.n}</span></div><span class="rating ${cls}">${lbl}</span></div>
+        <div class="rt-score"><b>${st.score.toFixed(2)}</b><span>/ 5</span></div>
+        <div class="scale"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><span class="marker" style="left:${pct(st.score)}%"></span></div>
+        <div class="grades">${st.g.map((g, i) => `<div class="grade"><b class="${gradeClass(g)}">${pretty(g)}</b>${["Growth","Profit","Value","Mom.","Rev."][i]}</div>`).join("")}</div>
+        <a class="rt-open" href="symbol.html">Open ${st.s} ↗</a></div>`;
+    }
+    document.getElementById("rt-form").addEventListener("submit", (e) => { e.preventDefault(); lookup(document.getElementById("rt-q").value); });
+    lookup("NVDA");
+  })();
+</script>
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

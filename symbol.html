@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVGO Broadcom Stock | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a class="active" href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ═════════ MARKET STRIP ═════════ -->
+<div class="market-strip">
+  <div class="wrap">
+    <span class="strip-status"><span class="dot"></span>Market open</span>
+    <div class="ticker-track">
+      <span class="tick"><b>S&amp;P 500</b> 6,412.38 <span class="up">+0.62%</span></span>
+      <span class="tick"><b>Nasdaq</b> 21,086.17 <span class="up">+0.94%</span></span>
+      <span class="tick"><b>Dow</b> 44,903.52 <span class="down">−0.18%</span></span>
+      <span class="tick"><b>Russell 2000</b> 2,381.40 <span class="up">+1.12%</span></span>
+      <span class="tick"><b>10Y</b> 4.06% <span class="down">−3bp</span></span>
+      <span class="tick"><b>WTI</b> $68.41 <span class="down">−0.74%</span></span>
+      <span class="tick"><b>Gold</b> $2,948 <span class="up">+0.31%</span></span>
+      <span class="tick"><b>BTC</b> $96,210 <span class="up">+2.05%</span></span>
+    </div>
+    <span class="demo-tag" title="Placeholder figures until a market-data feed is connected">Demo data</span>
+  </div>
+</div>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" id="sym-crumbs"><a href="index.html">Home</a><span>/</span><a href="markets.html">Markets</a></nav>
+    <header class="sym-head" id="sym-head"></header>
+
+    <div class="sym-tabs" id="sym-tabs">
+      <div class="tabs" data-tabs="sym" role="tablist">
+        <button role="tab" data-tab="summary" aria-selected="true">Summary</button>
+        <button role="tab" data-tab="ratings" aria-selected="false">Ratings</button>
+        <button role="tab" data-tab="financials" aria-selected="false">Financials</button>
+        <button role="tab" data-tab="earnings" aria-selected="false">Earnings</button>
+        <button role="tab" data-tab="dividends" aria-selected="false">Dividends</button>
+        <button role="tab" data-tab="valuation" aria-selected="false">Valuation</button>
+        <button role="tab" data-tab="analysis" aria-selected="false">Analysis</button>
+        <button role="tab" data-tab="news" aria-selected="false">News</button>
+      </div>
+    </div>
+
+    <div class="grid" id="sym-grid">
+      <div style="min-width:0">
+        <div class="sym-panel" data-panel="sym:summary">
+          <section class="card chart-card" aria-label="Price chart">
+            <div class="chart-top">
+              <span data-range-chg="px-chart" class="range-chg"></span>
+              <div class="range" data-range-for="px-chart">
+                <button data-range="1D" aria-pressed="false">1D</button>
+                <button data-range="5D" aria-pressed="false">5D</button>
+                <button data-range="1M" aria-pressed="false">1M</button>
+                <button data-range="6M" aria-pressed="false">6M</button>
+                <button data-range="YTD" aria-pressed="false">YTD</button>
+                <button data-range="1Y" aria-pressed="true">1Y</button>
+                <button data-range="5Y" aria-pressed="false">5Y</button>
+              </div>
+            </div>
+            <svg class="price-chart" id="px-chart" data-chart="avgo" data-last="318.62" role="img" aria-label="Price history"></svg>
+          </section>
+          <div id="p-summary" class="sym-panel"></div>
+        </div>
+        <div class="sym-panel" data-panel="sym:ratings" id="p-ratings" hidden></div>
+        <div class="sym-panel" data-panel="sym:financials" id="p-financials" hidden></div>
+        <div class="sym-panel" data-panel="sym:earnings" id="p-earnings" hidden></div>
+        <div class="sym-panel" data-panel="sym:dividends" id="p-dividends" hidden></div>
+        <div class="sym-panel" data-panel="sym:valuation" id="p-valuation" hidden></div>
+        <div class="sym-panel" data-panel="sym:analysis" id="p-analysis" hidden></div>
+        <div class="sym-panel" data-panel="sym:news" id="p-news" hidden></div>
+      </div>
+      <aside class="sidebar" id="sym-side" style="top:170px"></aside>
+    </div>
+
+    <!-- Shown when the ticker isn't in the sample data -->
+    <section class="card sym-missing" id="sym-missing" hidden>
+      <h1 id="miss-title">Symbol not found</h1>
+      <p>We don't have this ticker in the sample data yet. Try one of these:</p>
+      <div class="chip-row" id="miss-list"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/stocks.js"></script>
+<script src="assets/stockdata.js"></script>
+<script src="assets/symbol.js"></script>
+</body>
+</html>

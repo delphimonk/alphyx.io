@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a class="active" href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Portfolio</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">Portfolio · Sample portfolio</p>
+        <h1>My portfolio</h1>
+        <p>Track holdings against Alphyx Ratings. Changes are saved in this browser only.</p>
+      </div>
+      <div class="pf-head-actions">
+        <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+        <button type="button" class="btn btn-outline" id="pf-reset">Reset sample</button>
+        <button type="button" class="btn btn-primary" id="pf-add-open">+ Add holding</button>
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="pf-summary" aria-label="Portfolio summary">
+      <div class="card kpi"><span>Total value</span><b id="k-value"></b><small id="k-count"></small></div>
+      <div class="card kpi"><span>Today</span><b id="k-day"></b><small id="k-day-pct"></small></div>
+      <div class="card kpi"><span>Total gain</span><b id="k-gain"></b><small id="k-gain-pct"></small></div>
+      <div class="card kpi"><span>Annual dividends</span><b id="k-div"></b><small id="k-yld"></small></div>
+      <div class="card kpi"><span>Portfolio rating</span><b id="k-score"></b><small id="k-rating"></small></div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <!-- Chart -->
+        <section class="card chart-card" aria-label="Portfolio value chart">
+          <div class="chart-top">
+            <span data-range-chg="pf-chart" class="range-chg"></span>
+            <div class="range" data-range-for="pf-chart">
+              <button data-range="1M" aria-pressed="false">1M</button>
+              <button data-range="6M" aria-pressed="false">6M</button>
+              <button data-range="YTD" aria-pressed="false">YTD</button>
+              <button data-range="1Y" aria-pressed="true">1Y</button>
+              <button data-range="5Y" aria-pressed="false">5Y</button>
+            </div>
+          </div>
+          <svg class="price-chart" id="pf-chart" data-chart="portfolio" data-fmt="usd" data-last="100000" role="img" aria-label="Portfolio value history (illustrative)"></svg>
+          <p class="rt-note" style="margin-top:4px">Illustrative history. Real performance needs your transaction dates.</p>
+        </section>
+
+        <!-- Add holding -->
+        <form class="card pf-add" id="pf-add" hidden autocomplete="off">
+          <div class="pf-add-fields">
+            <label>Symbol<input class="select" name="sym" list="pf-list" placeholder="e.g. AAPL" required></label>
+            <label>Shares<input class="select" name="shares" type="number" min="0.0001" step="any" placeholder="10" required></label>
+            <label>Avg. cost per share<input class="select" name="cost" type="number" min="0" step="any" placeholder="Current price"></label>
+            <div class="pf-add-btns">
+              <button class="btn btn-primary" type="submit">Add</button>
+              <button class="btn btn-outline" type="button" id="pf-add-cancel">Cancel</button>
+            </div>
+          </div>
+          <datalist id="pf-list"></datalist>
+          <p class="pf-msg" id="pf-msg" aria-live="polite"></p>
+        </form>
+
+        <!-- Holdings -->
+        <div class="section-head" style="margin-top:28px">
+          <h2>Holdings</h2>
+          <div class="tabs pf-view" role="tablist" style="border:0;margin:0">
+            <button role="tab" data-view="perf" aria-selected="true">Performance</button>
+            <button role="tab" data-view="ratings" aria-selected="false">Ratings</button>
+          </div>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <table class="rt-table pf-table">
+            <thead id="pf-thead"></thead>
+            <tbody id="pf-rows"></tbody>
+          </table>
+          <p class="an-empty" id="pf-empty" hidden>No holdings yet. Add one to get started.</p>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head"><h3>Sector allocation</h3></div>
+          <div class="card-body alloc">
+            <svg id="pf-donut" viewBox="0 0 120 120" role="img" aria-label="Sector allocation"></svg>
+            <ul id="pf-legend"></ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>Portfolio check</h3></div>
+          <div class="card-body"><ul class="checks" id="pf-checks"></ul></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>On your holdings</h3><a href="analysis.html">All analysis ↗</a></div>
+          <div class="card-body"><ul class="news-list" id="pf-news"></ul></div>
+        </section>
+
+        <div class="promo">
+          <p class="eyebrow" style="color:var(--teal-bright)">Alphyx Pro</p>
+          <h3>Know the moment a holding's rating changes.</h3>
+          <ul>
+            <li>Unlimited portfolios, synced across devices</li>
+            <li>Rating-change and earnings alerts</li>
+            <li>Import holdings from your broker</li>
+          </ul>
+          <a class="btn btn-primary" href="pricing.html">Try 14 days free</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/stocks.js"></script>
+<script>
+  // Portfolio tracker: holdings saved to localStorage, priced from the sample data in stocks.js
+  (() => {
+    const KEY = "alphyx-portfolio";
+    const SAMPLE = [
+      { s: "AVGO", sh: 40, c: 212.4 }, { s: "NVDA", sh: 80, c: 96.1 }, { s: "MSFT", sh: 30, c: 381.0 },
+      { s: "COST", sh: 12, c: 722.5 }, { s: "JPM", sh: 50, c: 191.3 }, { s: "LLY", sh: 10, c: 612.0 },
+      { s: "O", sh: 200, c: 54.2 }, { s: "XOM", sh: 60, c: 104.8 }, { s: "TJX", sh: 70, c: 98.6 }, { s: "RIVN", sh: 300, c: 16.1 },
+    ];
+    const NEWS = {
+      AVGO: ["Thu", "Earnings preview: the AI revenue line is the only number that matters"],
+      COST: ["Thu", "Reports after the close; membership renewals in focus"],
+      RIVN: ["3h", "Short idea: cash burn math does not close before 2028"],
+      NVDA: ["1d", "Bull vs. bear: is the data-center cycle peaking?"],
+      O: ["5h", "Net-lease REITs after the rate pivot"],
+      TJX: ["2d", "Off-price wins when inventory is messy, and inventory is messy again"],
+      JPM: ["1d", "Bank earnings revisions turn positive for the first time this year"],
+      CRM: ["Tue", "Earnings preview: remaining performance obligations and seat growth"],
+    };
+    const bySym = Object.fromEntries(STOCKS.map((s) => [s.s, s]));
+    const SECTOR_COLORS = ["#3a9aa3", "#5cc1c9", "#7a8cf0", "#e0a040", "#2fa36b", "#c8433a", "#a06cd5", "#8a9aab", "#d07aa8", "#4c6a8a"];
+
+    let holdings;
+    try { holdings = JSON.parse(localStorage.getItem(KEY)); } catch (e) { holdings = null; }
+    if (!Array.isArray(holdings)) holdings = SAMPLE.map((h) => ({ ...h }));
+    holdings = holdings.filter((h) => bySym[h.s] && h.sh > 0);
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(holdings)); } catch (e) {} };
+
+    const $ = (id) => document.getElementById(id);
+    const usd = (v, d = 0) => `${v < 0 ? "−" : ""}$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+    const sgn = (v, d = 0) => `${v >= 0 ? "+" : "−"}$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+    const pct = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}%`;
+    const cls = (v) => (v >= 0 ? "up" : "down");
+    let view = "perf";
+
+    function compute() {
+      return holdings.map((h) => {
+        const st = bySym[h.s];
+        const value = h.sh * st.px;
+        const prev = st.px / (1 + st.chg / 100);
+        return { ...h, st, value, day: h.sh * (st.px - prev), gain: value - h.sh * h.c, cost: h.sh * h.c, div: value * st.yld / 100 };
+      });
+    }
+
+    function render() {
+      const rows = compute();
+      const total = rows.reduce((a, r) => a + r.value, 0);
+      const cost = rows.reduce((a, r) => a + r.cost, 0);
+      const day = rows.reduce((a, r) => a + r.day, 0);
+      const div = rows.reduce((a, r) => a + r.div, 0);
+      const score = total ? rows.reduce((a, r) => a + r.st.score * r.value, 0) / total : 0;
+
+      // KPIs
+      $("k-value").textContent = usd(total);
+      $("k-count").textContent = `${rows.length} holding${rows.length === 1 ? "" : "s"}`;
+      $("k-day").textContent = sgn(day); $("k-day").className = cls(day);
+      $("k-day-pct").textContent = total ? pct((day / (total - day)) * 100) : "—";
+      $("k-gain").textContent = sgn(total - cost); $("k-gain").className = cls(total - cost);
+      $("k-gain-pct").textContent = cost ? pct(((total - cost) / cost) * 100) + " all time" : "—";
+      $("k-div").textContent = usd(div);
+      $("k-yld").textContent = total ? `${((div / total) * 100).toFixed(2)}% yield` : "—";
+      if (total) {
+        const [lbl, rc] = ratingLabel(score);
+        $("k-score").textContent = score.toFixed(2);
+        $("k-rating").innerHTML = `<span class="rating ${rc}">${lbl}</span> value-weighted`;
+      } else { $("k-score").textContent = "—"; $("k-rating").textContent = ""; }
+
+      // Table
+      $("pf-thead").innerHTML = view === "perf"
+        ? `<tr><th>Symbol</th><th class="r">Shares</th><th class="r">Price</th><th class="r">Today</th><th class="r">Value</th><th class="r">Gain</th><th class="r">Weight</th><th><span class="sr">Remove</span></th></tr>`
+        : `<tr><th>Symbol</th><th>Rating</th><th>Growth</th><th>Profit</th><th>Value</th><th>Mom.</th><th>Rev.</th><th class="r">Weight</th><th><span class="sr">Remove</span></th></tr>`;
+      const sorted = [...rows].sort((a, b) => b.value - a.value);
+      $("pf-rows").innerHTML = sorted.map((r) => {
+        const sym = `<td><a href="symbol.html?s=${r.s}"><b>${r.s}</b><span>${r.st.n}</span></a></td>`;
+        const w = `<td class="r">${((r.value / total) * 100).toFixed(1)}%</td>`;
+        const rm = `<td class="rm"><button type="button" data-rm="${r.s}" aria-label="Remove ${r.s}">×</button></td>`;
+        if (view === "perf") {
+          const gp = r.cost ? (r.gain / r.cost) * 100 : 0;
+          return `<tr>${sym}<td class="r">${r.sh.toLocaleString("en-US")}<span class="sub">@ ${usd(r.c, 2)}</span></td>
+            <td class="r">${usd(r.st.px, 2)}</td>
+            <td class="r ${cls(r.st.chg)}">${pct(r.st.chg)}</td>
+            <td class="r"><b class="v">${usd(r.value)}</b></td>
+            <td class="r ${cls(r.gain)}">${sgn(r.gain)}<span class="sub">${pct(gp)}</span></td>${w}${rm}</tr>`;
+        }
+        const [lbl, rc] = ratingLabel(r.st.score);
+        return `<tr>${sym}<td><span class="rating ${rc}">${lbl}</span><span class="sc">${r.st.score.toFixed(2)}</span></td>
+          ${r.st.g.map((g) => `<td class="grade"><b class="${gradeClass(g)}">${pretty(g)}</b></td>`).join("")}${w}${rm}</tr>`;
+      }).join("");
+      $("pf-empty").hidden = rows.length > 0;
+
+      // Allocation donut
+      const secs = {};
+      rows.forEach((r) => { secs[r.st.sec] = (secs[r.st.sec] || 0) + r.value; });
+      const list = Object.entries(secs).sort((a, b) => b[1] - a[1]);
+      const R = 46, C = 2 * Math.PI * R;
+      let off = 0;
+      $("pf-donut").innerHTML = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="16"/>` +
+        list.map(([s, v], i) => {
+          const len = (v / total) * C;
+          const seg = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${SECTOR_COLORS[i % 10]}" stroke-width="16" stroke-dasharray="${Math.max(len - 1.5, 0.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+          off += len; return seg;
+        }).join("") +
+        `<text x="60" y="57" text-anchor="middle" class="d-n">${list.length}</text><text x="60" y="72" text-anchor="middle" class="d-l">sectors</text>`;
+      $("pf-legend").innerHTML = list.map(([s, v], i) =>
+        `<li><i style="background:${SECTOR_COLORS[i % 10]}"></i><span>${s}</span><b>${((v / total) * 100).toFixed(1)}%</b></li>`).join("");
+
+      // Checks
+      const checks = [];
+      const weak = rows.filter((r) => r.st.score < 2.5);
+      if (weak.length) checks.push(["warn", `${weak.map((r) => r.s).join(", ")} ${weak.length === 1 ? "is" : "are"} rated Sell or worse.`, "ratings.html", "See why"]);
+      const big = sorted.filter((r) => r.value / total > 0.2);
+      if (big.length) checks.push(["warn", `${big.map((r) => r.s).join(", ")} ${big.length === 1 ? "is" : "are"} over 20% of the portfolio.`]);
+      if (list.length && list[0][1] / total > 0.4) checks.push(["warn", `${list[0][0]} is ${((list[0][1] / total) * 100).toFixed(0)}% of your money. Consider your sector exposure.`]);
+      const strong = rows.filter((r) => r.st.score >= 4.5).length;
+      if (strong) checks.push(["ok", `${strong} holding${strong === 1 ? " is" : "s are"} rated Strong Buy.`]);
+      if (rows.length) checks.push(["ok", `Value-weighted rating is ${score.toFixed(2)}.`, "screener.html", "Find higher-rated ideas"]);
+      $("pf-checks").innerHTML = checks.map(([k, t, href, a]) =>
+        `<li class="${k}"><span class="ic">${k === "ok" ? "✓" : "!"}</span><div>${t}${href ? ` <a href="${href}">${a} ↗</a>` : ""}</div></li>`).join("") || `<li class="ok"><span class="ic">✓</span><div>Add holdings to see a check.</div></li>`;
+
+      // News on holdings
+      const news = sorted.filter((r) => NEWS[r.s]).slice(0, 5);
+      $("pf-news").innerHTML = news.map((r) => `<li><time>${NEWS[r.s][0]}</time><div><a href="article.html">${NEWS[r.s][1]}</a><div class="meta"><a class="chip" href="symbol.html?s=${r.s}">${r.s}</a></div></div></li>`).join("")
+        || `<li><div style="grid-column:1/-1;color:var(--text-3);font-size:13.5px">No recent analysis on your holdings.</div></li>`;
+
+      // Chart
+      const chart = $("pf-chart");
+      chart.dataset.last = String(Math.max(total, 1));
+      chart.dispatchEvent(new Event("chart:redraw"));
+    }
+
+    // Remove
+    $("pf-rows").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rm]");
+      if (!b) return;
+      holdings = holdings.filter((h) => h.s !== b.dataset.rm);
+      save(); render();
+    });
+
+    // View toggle
+    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+      view = b.dataset.view;
+      document.querySelectorAll("[data-view]").forEach((o) => o.setAttribute("aria-selected", o === b));
+      render();
+    }));
+
+    // Add
+    const form = $("pf-add"), msg = $("pf-msg");
+    $("pf-list").innerHTML = STOCKS.map((s) => `<option value="${s.s}">${s.n}</option>`).join("");
+    $("pf-add-open").addEventListener("click", () => { form.hidden = false; msg.textContent = ""; form.sym.focus(); });
+    $("pf-add-cancel").addEventListener("click", () => { form.hidden = true; form.reset(); });
+    form.sym.addEventListener("change", () => { const st = bySym[form.sym.value.trim().toUpperCase()]; if (st) form.cost.placeholder = st.px.toFixed(2); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const s = form.sym.value.trim().toUpperCase(), sh = parseFloat(form.shares.value);
+      const st = bySym[s];
+      if (!st) { msg.textContent = `“${s.replace(/[<>&"]/g, "")}” isn't in the sample data yet. Try one of the ${STOCKS.length} listed symbols.`; return; }
+      if (!(sh > 0)) { msg.textContent = "Enter a number of shares above zero."; return; }
+      const c = parseFloat(form.cost.value) >= 0 && form.cost.value !== "" ? parseFloat(form.cost.value) : st.px;
+      const ex = holdings.find((h) => h.s === s);
+      if (ex) { ex.c = (ex.c * ex.sh + c * sh) / (ex.sh + sh); ex.sh += sh; msg.textContent = `Added ${sh} more ${s}. Average cost updated.`; }
+      else { holdings.push({ s, sh, c }); msg.textContent = `Added ${s}.`; }
+      save(); form.reset(); form.sym.focus(); render();
+    });
+
+    // Reset
+    $("pf-reset").addEventListener("click", () => {
+      holdings = SAMPLE.map((h) => ({ ...h }));
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      render();
+    });
+
+    render();
+  })();
+</script>
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

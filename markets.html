@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markets Today | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a class="active" href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Markets</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">Markets · Mon, Nov 30 · 11:42 AM ET</p>
+        <h1>Markets today</h1>
+        <p>Indices, sectors, breadth and every other asset that moves stocks, on one page.</p>
+      </div>
+      <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+    </header>
+
+    <!-- Index cards -->
+    <div class="idx-cards" role="group" aria-label="Choose index for chart">
+      <button type="button" class="card idx" data-idx="spx" data-last="6412.38" data-name="S&amp;P 500" aria-pressed="true">
+        <span class="idx-n">S&amp;P 500</span><b>6,412.38</b><span class="up">+39.47 (+0.62%)</span><svg class="spark" data-spark="spx"></svg>
+      </button>
+      <button type="button" class="card idx" data-idx="ndx" data-last="21086.17" data-name="Nasdaq Composite" aria-pressed="false">
+        <span class="idx-n">Nasdaq</span><b>21,086.17</b><span class="up">+196.30 (+0.94%)</span><svg class="spark" data-spark="ndx"></svg>
+      </button>
+      <button type="button" class="card idx" data-idx="dji" data-last="44903.52" data-name="Dow Jones Industrial Average" aria-pressed="false">
+        <span class="idx-n">Dow</span><b>44,903.52</b><span class="down">−80.97 (−0.18%)</span><svg class="spark" data-spark="dji" data-dir="down"></svg>
+      </button>
+      <button type="button" class="card idx" data-idx="rut" data-last="2381.40" data-name="Russell 2000" aria-pressed="false">
+        <span class="idx-n">Russell 2000</span><b>2,381.40</b><span class="up">+26.35 (+1.12%)</span><svg class="spark" data-spark="rut"></svg>
+      </button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <!-- Chart -->
+        <section class="card chart-card" aria-label="Index chart">
+          <div class="chart-top">
+            <div><b class="chart-name" id="mk-name">S&amp;P 500</b> <span data-range-chg="mk-chart" class="range-chg"></span></div>
+            <div class="range" data-range-for="mk-chart">
+              <button data-range="1D" aria-pressed="false">1D</button>
+              <button data-range="5D" aria-pressed="false">5D</button>
+              <button data-range="1M" aria-pressed="false">1M</button>
+              <button data-range="6M" aria-pressed="false">6M</button>
+              <button data-range="YTD" aria-pressed="false">YTD</button>
+              <button data-range="1Y" aria-pressed="true">1Y</button>
+              <button data-range="5Y" aria-pressed="false">5Y</button>
+            </div>
+          </div>
+          <svg class="price-chart" id="mk-chart" data-chart="spx" data-fmt="pts" data-last="6412.38" role="img" aria-label="Index history"></svg>
+        </section>
+
+        <!-- Sectors -->
+        <div class="section-head">
+          <h2>Sector performance</h2>
+          <div class="range" id="sec-range" role="group" aria-label="Period">
+            <button data-p="0" aria-pressed="true">Day</button>
+            <button data-p="1" aria-pressed="false">1M</button>
+            <button data-p="2" aria-pressed="false">YTD</button>
+          </div>
+        </div>
+        <div class="heat" id="heat"></div>
+
+        <!-- Movers -->
+        <div class="section-head"><h2>Biggest movers</h2><a href="screener.html">Screener ↗</a></div>
+        <div class="movers-grid">
+          <section class="card"><div class="card-head"><h3>Gainers</h3></div><div class="card-body"><table class="q-table" id="mv-up"></table></div></section>
+          <section class="card"><div class="card-head"><h3>Losers</h3></div><div class="card-body"><table class="q-table" id="mv-down"></table></div></section>
+        </div>
+
+        <!-- Cross-asset -->
+        <div class="section-head"><h2>Beyond stocks</h2></div>
+        <div class="card">
+          <div class="tabs" data-tabs="assets" role="tablist" style="padding:0 12px;margin:0">
+            <button role="tab" data-tab="rates" aria-selected="true">Rates</button>
+            <button role="tab" data-tab="cmd" aria-selected="false">Commodities</button>
+            <button role="tab" data-tab="fx" aria-selected="false">Currencies</button>
+            <button role="tab" data-tab="crypto" aria-selected="false">Crypto</button>
+          </div>
+          <div class="card-body">
+            <table class="q-table" data-panel="assets:rates">
+              <tr><td><b>2-year Treasury</b><span>US2Y</span></td><td><svg class="spark" data-spark="us2y" data-dir="down"></svg></td><td class="num">3.52%</td><td class="chg"><span class="pill-chg down">−4bp</span></td></tr>
+              <tr><td><b>10-year Treasury</b><span>US10Y</span></td><td><svg class="spark" data-spark="us10y" data-dir="down"></svg></td><td class="num">4.06%</td><td class="chg"><span class="pill-chg down">−3bp</span></td></tr>
+              <tr><td><b>30-year Treasury</b><span>US30Y</span></td><td><svg class="spark" data-spark="us30y" data-dir="down"></svg></td><td class="num">4.61%</td><td class="chg"><span class="pill-chg down">−2bp</span></td></tr>
+              <tr><td><b>Fed funds target</b><span>Upper bound</span></td><td></td><td class="num">3.75%</td><td class="chg"><span class="pill-chg">0bp</span></td></tr>
+            </table>
+            <table class="q-table" data-panel="assets:cmd" hidden>
+              <tr><td><b>WTI crude</b><span>CL · per barrel</span></td><td><svg class="spark" data-spark="wti" data-dir="down"></svg></td><td class="num">$68.41</td><td class="chg"><span class="pill-chg down">−0.74%</span></td></tr>
+              <tr><td><b>Brent crude</b><span>BZ · per barrel</span></td><td><svg class="spark" data-spark="brent" data-dir="down"></svg></td><td class="num">$72.06</td><td class="chg"><span class="pill-chg down">−0.61%</span></td></tr>
+              <tr><td><b>Gold</b><span>GC · per ounce</span></td><td><svg class="spark" data-spark="gold"></svg></td><td class="num">$2,948</td><td class="chg"><span class="pill-chg up">+0.31%</span></td></tr>
+              <tr><td><b>Silver</b><span>SI · per ounce</span></td><td><svg class="spark" data-spark="silver"></svg></td><td class="num">$33.18</td><td class="chg"><span class="pill-chg up">+0.84%</span></td></tr>
+              <tr><td><b>Copper</b><span>HG · per pound</span></td><td><svg class="spark" data-spark="copper"></svg></td><td class="num">$4.62</td><td class="chg"><span class="pill-chg up">+1.20%</span></td></tr>
+              <tr><td><b>Natural gas</b><span>NG · per MMBtu</span></td><td><svg class="spark" data-spark="ng" data-dir="down"></svg></td><td class="num">$3.41</td><td class="chg"><span class="pill-chg down">−2.15%</span></td></tr>
+            </table>
+            <table class="q-table" data-panel="assets:fx" hidden>
+              <tr><td><b>US dollar index</b><span>DXY</span></td><td><svg class="spark" data-spark="dxy" data-dir="down"></svg></td><td class="num">101.84</td><td class="chg"><span class="pill-chg down">−0.22%</span></td></tr>
+              <tr><td><b>Euro</b><span>EUR/USD</span></td><td><svg class="spark" data-spark="eur"></svg></td><td class="num">1.1162</td><td class="chg"><span class="pill-chg up">+0.18%</span></td></tr>
+              <tr><td><b>Japanese yen</b><span>USD/JPY</span></td><td><svg class="spark" data-spark="jpy" data-dir="down"></svg></td><td class="num">148.27</td><td class="chg"><span class="pill-chg down">−0.35%</span></td></tr>
+              <tr><td><b>British pound</b><span>GBP/USD</span></td><td><svg class="spark" data-spark="gbp"></svg></td><td class="num">1.3074</td><td class="chg"><span class="pill-chg up">+0.09%</span></td></tr>
+            </table>
+            <table class="q-table" data-panel="assets:crypto" hidden>
+              <tr><td><b>Bitcoin</b><span>BTC</span></td><td><svg class="spark" data-spark="btc"></svg></td><td class="num">$96,210</td><td class="chg"><span class="pill-chg up">+2.05%</span></td></tr>
+              <tr><td><b>Ether</b><span>ETH</span></td><td><svg class="spark" data-spark="eth"></svg></td><td class="num">$3,482</td><td class="chg"><span class="pill-chg up">+3.11%</span></td></tr>
+              <tr><td><b>Solana</b><span>SOL</span></td><td><svg class="spark" data-spark="sol" data-dir="down"></svg></td><td class="num">$187.40</td><td class="chg"><span class="pill-chg down">−0.92%</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head"><h3>Market breadth</h3><span class="an-count">NYSE + Nasdaq</span></div>
+          <div class="card-body breadth">
+            <div class="br">
+              <div class="br-top"><span class="up">Advancing 3,912</span><span class="down">2,284 Declining</span></div>
+              <div class="br-bar"><i style="width:63%"></i></div>
+            </div>
+            <div class="br">
+              <div class="br-top"><span class="up">Up volume 64%</span><span class="down">36% Down volume</span></div>
+              <div class="br-bar"><i style="width:64%"></i></div>
+            </div>
+            <div class="stat-row">
+              <div><span>New 52-week highs</span><b class="up">214</b></div>
+              <div><span>New 52-week lows</span><b class="down">57</b></div>
+            </div>
+            <div class="stat-row">
+              <div><span>S&amp;P 500 above 200-day</span><b>68%</b></div>
+              <div><span>VIX</span><b>14.82 <small class="down">−4.1%</small></b></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>World markets</h3></div>
+          <div class="card-body">
+            <table class="q-table world">
+              <tr><td><b>New York</b><span><i class="st open"></i>Open · closes 4:00 PM</span></td><td class="num">S&amp;P 500</td><td class="chg"><span class="pill-chg up">+0.62%</span></td></tr>
+              <tr><td><b>Toronto</b><span><i class="st open"></i>Open</span></td><td class="num">TSX</td><td class="chg"><span class="pill-chg up">+0.41%</span></td></tr>
+              <tr><td><b>London</b><span><i class="st"></i>Closed</span></td><td class="num">FTSE 100</td><td class="chg"><span class="pill-chg up">+0.27%</span></td></tr>
+              <tr><td><b>Frankfurt</b><span><i class="st"></i>Closed</span></td><td class="num">DAX</td><td class="chg"><span class="pill-chg down">−0.12%</span></td></tr>
+              <tr><td><b>Tokyo</b><span><i class="st"></i>Closed</span></td><td class="num">Nikkei 225</td><td class="chg"><span class="pill-chg up">+0.88%</span></td></tr>
+              <tr><td><b>Hong Kong</b><span><i class="st"></i>Closed</span></td><td class="num">Hang Seng</td><td class="chg"><span class="pill-chg down">−0.54%</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>Economic calendar</h3><a href="news.html#macro">Macro news ↗</a></div>
+          <div class="card-body">
+            <table class="q-table econ">
+              <tr><td>Tue</td><td><b>JOLTS job openings</b><span class="impact m"><i></i><i></i><i></i></span><span>Prior 7.2M · Est. 7.1M</span></td></tr>
+              <tr><td>Wed</td><td><b>ISM services PMI</b><span class="impact m"><i></i><i></i><i></i></span><span>Prior 52.4 · Est. 52.0</span></td></tr>
+              <tr><td>Thu</td><td><b>Initial jobless claims</b><span class="impact"><i></i><i></i><i></i></span><span>Prior 231K · Est. 228K</span></td></tr>
+              <tr><td>Fri</td><td><b>Nonfarm payrolls</b><span class="impact h"><i></i><i></i><i></i></span><span>Prior 143K · Est. 160K</span></td></tr>
+            </table>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/stocks.js"></script>
+<script>
+  (() => {
+    // Index cards switch the chart
+    const chart = document.getElementById("mk-chart"), nameEl = document.getElementById("mk-name");
+    const cards = document.querySelectorAll("[data-idx]");
+    cards.forEach((c) => c.addEventListener("click", () => {
+      cards.forEach((o) => o.setAttribute("aria-pressed", o === c));
+      chart.dataset.chart = c.dataset.idx;
+      chart.dataset.last = c.dataset.last;
+      nameEl.textContent = c.dataset.name;
+      chart.setAttribute("aria-label", c.dataset.name + " history");
+      chart.dispatchEvent(new Event("chart:redraw"));
+    }));
+
+    // Sector heatmap: [day %, 1M %, YTD %]
+    const SECTORS = [
+      ["Technology", "XLK", [1.21, 4.8, 24.6]], ["Communication", "XLC", [0.84, 3.1, 21.9]],
+      ["Consumer discretionary", "XLY", [0.52, 2.4, 12.3]], ["Financials", "XLF", [0.47, 5.2, 18.4]],
+      ["Industrials", "XLI", [0.38, 3.6, 15.1]], ["Healthcare", "XLV", [-0.31, -1.8, 3.2]],
+      ["Consumer staples", "XLP", [-0.12, 0.6, 6.8]], ["Energy", "XLE", [-0.94, -3.4, -2.1]],
+      ["Utilities", "XLU", [0.21, 1.9, 14.7]], ["Real estate", "XLRE", [0.66, 2.2, 5.9]],
+      ["Materials", "XLB", [0.09, -0.7, 4.4]],
+    ];
+    const heat = document.getElementById("heat");
+    function paint(p) {
+      const max = Math.max(...SECTORS.map((s) => Math.abs(s[2][p])));
+      heat.innerHTML = [...SECTORS].sort((a, b) => b[2][p] - a[2][p]).map(([n, t, v]) => {
+        const x = v[p], a = Math.round(12 + (Math.abs(x) / max) * 58);
+        const col = x >= 0 ? "var(--up)" : "var(--down)";
+        return `<a class="tile" href="screener.html" style="background:color-mix(in srgb, ${col} ${a}%, var(--surface))">
+          <span>${n}</span><b>${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)}%</b><small>${t}</small></a>`;
+      }).join("");
+      document.querySelectorAll("#sec-range [data-p]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === String(p)));
+    }
+    document.querySelectorAll("#sec-range [data-p]").forEach((b) => b.addEventListener("click", () => paint(+b.dataset.p)));
+    paint(0);
+
+    // Movers from the shared sample data
+    const row = (st) => `<tr><td><a href="symbol.html?s=${st.s}"><b>${st.s}</b><span>${st.n}</span></a></td><td class="num">${fmtPx(st.px)}</td><td class="chg"><span class="pill-chg ${st.chg >= 0 ? "up" : "down"}">${st.chg >= 0 ? "+" : "−"}${Math.abs(st.chg).toFixed(2)}%</span></td></tr>`;
+    const byChg = [...STOCKS].sort((a, b) => b.chg - a.chg);
+    document.getElementById("mv-up").innerHTML = byChg.slice(0, 5).map(row).join("");
+    document.getElementById("mv-down").innerHTML = byChg.slice(-5).reverse().map(row).join("");
+  })();
+</script>
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

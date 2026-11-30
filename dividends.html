@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividends | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a class="active" href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Dividends</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">Dividends · Income investing</p>
+        <h1>Dividend income, examined</h1>
+        <p>Yield is the easy part. We grade how safe the payout is and how fast it's growing.</p>
+      </div>
+      <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+    </header>
+
+    <div class="grid">
+      <div>
+        <!-- Upcoming ex-dates -->
+        <div class="section-head" style="margin-top:0"><h2>Upcoming ex-dividend dates</h2><span class="an-count">Buy before the ex-date to get the payment</span></div>
+        <div class="exdates" id="dv-ex"></div>
+
+        <!-- Stock table -->
+        <div class="section-head"><h2>Dividend stocks</h2><a href="screener.html#dividend">Dividend screener ↗</a></div>
+        <div class="tabs" role="tablist" aria-label="List">
+          <button role="tab" data-list="yield" aria-selected="true">High yield</button>
+          <button role="tab" data-list="growth" aria-selected="false">Fastest growers</button>
+          <button role="tab" data-list="streak" aria-selected="false">Longest streaks</button>
+          <button role="tab" data-list="safety" aria-selected="false">Safest payouts</button>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <table class="rt-table dv-table">
+            <thead><tr><th scope="col">Company</th><th scope="col" class="r">Yield</th><th scope="col" class="r">Payout ratio</th><th scope="col" class="r">5-yr growth</th><th scope="col" class="r">Years of raises</th><th scope="col">Safety</th><th scope="col">Rating</th></tr></thead>
+            <tbody id="dv-rows"></tbody>
+          </table>
+        </div>
+        <p class="rt-note" id="dv-note"></p>
+
+        <!-- Calculator -->
+        <div class="section-head" id="calc"><h2>Income calculator</h2></div>
+        <section class="card calc">
+          <form class="calc-in" id="calc-form">
+            <label>Amount invested<span class="in-pre"><i>$</i><input class="select" name="amt" type="number" min="0" step="500" value="25000"></span></label>
+            <label>Starting yield<span class="in-pre"><input class="select" name="yld" type="number" min="0" max="20" step="0.1" value="3.5"><i>%</i></span></label>
+            <label>Yearly dividend growth<span class="in-pre"><input class="select" name="g" type="number" min="-10" max="25" step="0.5" value="6"><i>%</i></span></label>
+            <label>Years<input class="select" name="yrs" type="range" min="5" max="40" step="1" value="20"><output id="yrs-out">20 years</output></label>
+            <label class="chk"><input type="checkbox" name="drip" checked> Reinvest dividends</label>
+          </form>
+          <div class="calc-out">
+            <div class="calc-kpis">
+              <div><span>Income in year <b id="c-yr">20</b></span><b id="c-inc"></b><small id="c-mo"></small></div>
+              <div><span>Total dividends</span><b id="c-tot"></b></div>
+              <div><span>Ending value</span><b id="c-val"></b></div>
+            </div>
+            <svg id="calc-chart" class="calc-chart" role="img" aria-label="Projected annual dividend income by year"></svg>
+            <p class="rt-note">Hypothetical. Assumes the yield stays constant and the share price grows at the same rate as the dividend. Not a forecast or advice.</p>
+          </div>
+        </section>
+
+        <!-- Analysis -->
+        <div class="section-head"><h2>Dividend analysis</h2><a href="analysis.html#dividends">More ↗</a></div>
+        <ul class="feed">
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">Dividends</span><a class="chip" href="symbol.html?s=ABBV">ABBV <span class="up">+0.7%</span></a><span class="rating r-buy">Buy</span></div>
+              <h3><a href="article.html">A 6.1% yield with 14 years of raises: stress-testing the payout</a></h3>
+              <div class="meta"><b>Harbor Yield Partners</b><span class="sep"></span><span>Yesterday</span><span class="sep"></span><span>118 comments</span></div>
+            </div>
+            <div class="thumb" data-thumb="abbv" data-dir="up"></div>
+          </li>
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">Dividends</span><a class="chip" href="symbol.html?s=O">O <span class="up">+0.2%</span></a><a class="chip" href="symbol.html?s=VICI">VICI <span class="up">+0.6%</span></a><span class="rating r-hold">Hold</span></div>
+              <h3><a href="article.html">Net-lease REITs after the rate pivot: which balance sheets actually benefit</a></h3>
+              <div class="meta"><b>Harbor Yield Partners</b><span class="sep"></span><span>5h ago</span><span class="sep"></span><span>76 comments</span></div>
+            </div>
+            <div class="thumb" data-thumb="reit" data-dir="up"></div>
+          </li>
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">Dividend safety</span><a class="chip" href="symbol.html?s=VZ">VZ <span class="up">+0.1%</span></a><span class="rating r-hold">Hold</span><span class="premium-badge">Pro</span></div>
+              <h3><a href="article.html">A 6.4% yield that free cash flow still covers, but only just</a></h3>
+              <div class="meta"><b>Alphyx Research</b><span class="sep"></span><span>3 days ago</span><span class="sep"></span><span>64 comments</span></div>
+            </div>
+            <div class="thumb" data-thumb="vz" data-dir="up"></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head"><h3>Recent dividend changes</h3></div>
+          <div class="card-body">
+            <table class="q-table">
+              <tr><td><b>JPM</b><span>Quarterly · Nov 24</span></td><td class="num">$1.50</td><td class="chg"><span class="pill-chg up">+7.1%</span></td></tr>
+              <tr><td><b>MSFT</b><span>Quarterly · Nov 20</span></td><td class="num">$0.91</td><td class="chg"><span class="pill-chg up">+9.6%</span></td></tr>
+              <tr><td><b>O</b><span>Monthly · Nov 18</span></td><td class="num">$0.2690</td><td class="chg"><span class="pill-chg up">+0.4%</span></td></tr>
+              <tr><td><b>LLY</b><span>Quarterly · Nov 14</span></td><td class="num">$1.73</td><td class="chg"><span class="pill-chg up">+15.3%</span></td></tr>
+              <tr><td><b>XOM</b><span>Quarterly · Nov 3</span></td><td class="num">$1.03</td><td class="chg"><span class="pill-chg up">+4.0%</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>How we grade safety</h3></div>
+          <div class="card-body rt-not">
+            <p>The safety grade looks at whether the payout can survive a bad year: payout ratio against earnings and free cash flow, debt load, and how earnings held up in past downturns.</p>
+            <div class="safe-key">
+              <span><b class="sg g-a">A</b>Very safe</span>
+              <span><b class="sg">B</b>Safe</span>
+              <span><b class="sg g-c">C</b>Watch</span>
+              <span><b class="sg g-d">D</b>At risk</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="promo">
+          <p class="eyebrow" style="color:var(--teal-bright)">Alphyx Pro</p>
+          <h3>Get warned before a dividend gets cut.</h3>
+          <ul>
+            <li>Safety grades for every dividend stock</li>
+            <li>Alerts when a holding's safety slips</li>
+            <li>10 years of payout history</li>
+          </ul>
+          <a class="btn btn-primary" href="pricing.html">Try 14 days free</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/stocks.js"></script>
+<script>
+  (() => {
+    // payout % of earnings · 5-yr dividend growth % (CAGR) · consecutive years of raises · safety grade · next ex-date · frequency
+    const DIV = DIVIDENDS; // shared data from stocks.js
+    const ROWS = Object.entries(DIV).map(([s, d]) => {
+      const st = STOCKS.find((x) => x.s === s);
+      return { s, n: st.n, yld: st.yld, score: st.score, payout: d[0], g5: d[1], yrs: d[2], safety: d[3], ex: d[4], freq: d[5], px: st.px };
+    });
+    const rank = (g) => GRADE_RANK[g];
+    const LISTS = {
+      yield:  { sort: (a, b) => b.yld - a.yld, filter: (r) => r.yld >= 1, note: "Yield of 1% or more, highest first." },
+      growth: { sort: (a, b) => b.g5 - a.g5, filter: (r) => r.yrs >= 5, note: "5-year dividend growth rate, at least 5 straight years of raises." },
+      streak: { sort: (a, b) => b.yrs - a.yrs, filter: () => true, note: "Consecutive years of dividend increases. 25+ years is often called a Dividend Aristocrat (S&P 500 members only)." },
+      safety: { sort: (a, b) => rank(b.safety) - rank(a.safety) || b.yld - a.yld, filter: (r) => rank(r.safety) >= 11, note: "Safety grade A− or better, then highest yield." },
+    };
+    const rows = document.getElementById("dv-rows"), note = document.getElementById("dv-note");
+    function show(key) {
+      const L = LISTS[key];
+      document.querySelectorAll("[data-list]").forEach((b) => b.setAttribute("aria-selected", b.dataset.list === key));
+      rows.innerHTML = ROWS.filter(L.filter).sort(L.sort).slice(0, 10).map((r) => {
+        const [lbl, cls] = ratingLabel(r.score);
+        const pc = r.payout >= 75 ? "down" : r.payout >= 60 ? "hold" : "";
+        return `<tr><td><a href="symbol.html?s=${r.s}"><b>${r.s}</b><span>${r.n}</span></a></td>
+          <td class="r"><b class="yv">${r.yld.toFixed(2)}%</b></td>
+          <td class="r"><span class="po ${pc}">${r.payout}%</span></td>
+          <td class="r">${r.g5 ? r.g5.toFixed(1) + "%" : "—"}</td>
+          <td class="r">${r.yrs}${r.yrs >= 25 ? ' <span class="aristo" title="25+ years of raises">25+</span>' : ""}</td>
+          <td class="grade"><b class="${gradeClass(r.safety)}">${pretty(r.safety)}</b></td>
+          <td><span class="rating ${cls}">${lbl}</span></td></tr>`;
+      }).join("");
+      note.textContent = L.note + " Payout ratio above 75% is flagged red, above 60% amber.";
+    }
+    document.querySelectorAll("[data-list]").forEach((b) => b.addEventListener("click", () => show(b.dataset.list)));
+    show("yield");
+
+    // Upcoming ex-dates (next 6 after today)
+    const today = "2026-11-30";
+    const fmtD = (iso) => { const d = new Date(iso + "T12:00:00"); return [d.toLocaleDateString("en-US", { weekday: "short" }), d.toLocaleDateString("en-US", { month: "short", day: "numeric" })]; };
+    document.getElementById("dv-ex").innerHTML = ROWS.filter((r) => r.ex >= today).sort((a, b) => a.ex.localeCompare(b.ex)).slice(0, 6).map((r) => {
+      const [wd, md] = fmtD(r.ex);
+      // per-payment amount implied by yield and frequency
+      const per = (r.px * r.yld / 100) / (r.freq === "Monthly" ? 12 : 4);
+      return `<a class="card exd" href="symbol.html"><span class="exd-date"><small>${wd}</small><b>${md}</b></span>
+        <span class="exd-sym"><b>${r.s}</b><span>$${per.toFixed(per < 1 ? 4 : 2)} · ${r.freq.toLowerCase()}</span></span>
+        <span class="exd-y">${r.yld.toFixed(2)}%</span></a>`;
+    }).join("");
+
+    // Income calculator
+    const form = document.getElementById("calc-form"), chart = document.getElementById("calc-chart");
+    const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
+    function calc() {
+      const amt = Math.max(0, +form.amt.value || 0), y = Math.max(0, +form.yld.value || 0) / 100;
+      const g = (+form.g.value || 0) / 100, yrs = +form.yrs.value, drip = form.drip.checked;
+      document.getElementById("yrs-out").textContent = yrs + " years";
+      let value = amt, total = 0; const inc = [];
+      for (let i = 0; i < yrs; i++) {
+        const d = value * y; inc.push(d); total += d;
+        if (drip) value += d;
+        value *= 1 + g;
+      }
+      const last = inc[inc.length - 1] || 0;
+      document.getElementById("c-yr").textContent = yrs;
+      document.getElementById("c-inc").textContent = money(last);
+      document.getElementById("c-mo").textContent = `about ${money(last / 12)} a month`;
+      document.getElementById("c-tot").textContent = money(total);
+      document.getElementById("c-val").textContent = money(value);
+      const W = chart.clientWidth || 600, H = chart.clientHeight || 180, pb = 18, max = Math.max(...inc, 1);
+      const bw = W / yrs;
+      chart.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      chart.innerHTML = inc.map((v, i) => {
+        const h = (v / max) * (H - pb - 6);
+        return `<rect x="${(i * bw + 1.5).toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${Math.max(bw - 3, 1).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${i === yrs - 1 ? "var(--teal)" : "color-mix(in srgb, var(--teal) 45%, transparent)"}"><title>Year ${i + 1}: ${money(v)}</title></rect>`;
+      }).join("") + [1, Math.ceil(yrs / 2), yrs].map((n) => `<text x="${((n - 0.5) * bw).toFixed(1)}" y="${H - 4}" text-anchor="middle">Yr ${n}</text>`).join("");
+    }
+    form.addEventListener("input", calc);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    addEventListener("resize", calc);
+    calc();
+  })();
+</script>
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

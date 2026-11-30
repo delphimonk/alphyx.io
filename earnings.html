@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings Calendar | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a class="active" href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Earnings</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">Earnings · Week of Nov 30</p>
+        <h1>Earnings calendar</h1>
+        <p>Who reports, what the street expects, and how much the options market thinks the stock will move.</p>
+      </div>
+      <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+    </header>
+
+    <div class="grid">
+      <div>
+        <!-- Week strip -->
+        <div class="week" role="group" aria-label="Day">
+          <button type="button" data-day="all" aria-pressed="true"><b>All week</b><span id="cnt-all"></span></button>
+          <button type="button" data-day="0" aria-pressed="false"><small>Mon</small><b>Nov 30</b><span></span></button>
+          <button type="button" data-day="1" aria-pressed="false"><small>Tue</small><b>Dec 1</b><span></span></button>
+          <button type="button" data-day="2" aria-pressed="false"><small>Wed</small><b>Dec 2</b><span></span></button>
+          <button type="button" data-day="3" aria-pressed="false"><small>Thu</small><b>Dec 3</b><span></span></button>
+          <button type="button" data-day="4" aria-pressed="false"><small>Fri</small><b>Dec 4</b><span></span></button>
+        </div>
+
+        <div class="an-toolbar" style="margin-top:6px">
+          <div class="filter-chips" role="group" aria-label="Report time">
+            <button type="button" data-when="all" aria-pressed="true">All times</button>
+            <button type="button" data-when="bmo" aria-pressed="false">☀ Before open</button>
+            <button type="button" data-when="amc" aria-pressed="false">☾ After close</button>
+          </div>
+          <label class="an-sort">Sort
+            <select class="select" id="ec-sort">
+              <option value="cap">Market cap</option>
+              <option value="move">Implied move</option>
+              <option value="score">Alphyx Rating</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card" style="overflow-x:auto">
+          <table class="rt-table ec-table">
+            <thead><tr><th scope="col">Company</th><th scope="col">Time</th><th scope="col" class="r">EPS est.</th><th scope="col" class="r">Revenue est.</th><th scope="col" class="r">Implied move</th><th scope="col">Rating</th></tr></thead>
+            <tbody id="ec-rows"></tbody>
+          </table>
+          <p class="an-empty" id="ec-empty" hidden>No reports match this filter.</p>
+        </div>
+        <p class="rt-note" id="ec-count"></p>
+
+        <!-- Just reported -->
+        <div class="section-head"><h2>Just reported</h2><a href="news.html#earnings">Earnings news ↗</a></div>
+        <div class="reported">
+          <article class="card rep">
+            <div class="rep-top"><a href="symbol.html?s=DELL"><b>DELL</b><span>Dell Technologies</span></a><span class="pill-chg up">+6.4%</span></div>
+            <div class="rep-row"><span>EPS</span><b>$2.59</b><span class="vs">est. $2.47</span><span class="beat">Beat</span></div>
+            <div class="rep-row"><span>Revenue</span><b>$27.1B</b><span class="vs">est. $26.4B</span><span class="beat">Beat</span></div>
+            <p class="rep-g up">↑ Raised full-year guidance</p>
+            <a class="rep-link" href="article.html">Read the recap ↗</a>
+          </article>
+          <article class="card rep">
+            <div class="rep-top"><a href="symbol.html?s=HPQ"><b>HPQ</b><span>HP Inc.</span></a><span class="pill-chg down">−4.8%</span></div>
+            <div class="rep-row"><span>EPS</span><b>$0.91</b><span class="vs">est. $0.93</span><span class="miss">Miss</span></div>
+            <div class="rep-row"><span>Revenue</span><b>$14.0B</b><span class="vs">est. $13.9B</span><span class="beat">Beat</span></div>
+            <p class="rep-g down">↓ Cut first-quarter outlook</p>
+            <a class="rep-link" href="article.html">Read the recap ↗</a>
+          </article>
+          <article class="card rep">
+            <div class="rep-top"><a href="symbol.html?s=ADSK"><b>ADSK</b><span>Autodesk</span></a><span class="pill-chg up">+3.1%</span></div>
+            <div class="rep-row"><span>EPS</span><b>$2.67</b><span class="vs">est. $2.50</span><span class="beat">Beat</span></div>
+            <div class="rep-row"><span>Revenue</span><b>$1.81B</b><span class="vs">est. $1.78B</span><span class="beat">Beat</span></div>
+            <p class="rep-g">→ Reaffirmed full-year guidance</p>
+            <a class="rep-link" href="article.html">Read the recap ↗</a>
+          </article>
+        </div>
+
+        <!-- Previews -->
+        <div class="section-head"><h2>Previews from Alphyx analysts</h2><a href="analysis.html#earnings">All earnings analysis ↗</a></div>
+        <ul class="feed">
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">Earnings preview</span><a class="chip" href="symbol.html?s=CRM">CRM <span class="down">−0.9%</span></a><span class="rating r-hold">Hold</span><span class="premium-badge">Pro</span></div>
+              <h3><a href="article.html">What to watch beyond the headline: remaining performance obligations and seat growth</a></h3>
+              <div class="meta"><b>Mara Ellison, CFA</b><span class="sep"></span><span>Reports Tue after close</span></div>
+            </div>
+            <div class="thumb" data-thumb="crm" data-dir="down"></div>
+          </li>
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">Earnings preview</span><a class="chip" href="symbol.html?s=AVGO">AVGO <span class="up">+1.8%</span></a><span class="rating r-strong-buy">Strong Buy</span></div>
+              <h3><a href="article.html">The AI revenue line is the only number that matters Thursday. Here is our bar</a></h3>
+              <div class="meta"><b>Quiet Signal Capital</b><span class="sep"></span><span>Reports Thu after close</span></div>
+            </div>
+            <div class="thumb" data-thumb="avgo-p" data-dir="up"></div>
+          </li>
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">Earnings preview</span><a class="chip" href="symbol.html?s=LULU">LULU <span class="down">−1.0%</span></a><span class="rating r-hold">Hold</span></div>
+              <h3><a href="article.html">Americas comps have to stop shrinking before the multiple can expand</a></h3>
+              <div class="meta"><b>Northgate Research</b><span class="sep"></span><span>Reports Thu after close</span></div>
+            </div>
+            <div class="thumb" data-thumb="lulu" data-dir="down"></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head"><h3>This season so far</h3><span class="an-count">S&amp;P 500 · 94% reported</span></div>
+          <div class="card-body season">
+            <div class="ss"><span>Beat EPS estimates</span><b>77%</b><div class="share"><i style="width:77%"></i></div></div>
+            <div class="ss"><span>Beat revenue estimates</span><b>63%</b><div class="share"><i style="width:63%"></i></div></div>
+            <div class="ss"><span>Raised guidance</span><b>41%</b><div class="share"><i style="width:41%"></i></div></div>
+            <div class="stat-row"><div><span>Avg. EPS surprise</span><b class="up">+6.2%</b></div><div><span>Blended EPS growth</span><b class="up">+11.8%</b></div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>Biggest post-earnings moves</h3></div>
+          <div class="card-body">
+            <table class="q-table">
+              <tr><td><b>DELL</b><span>Beat and raise</span></td><td class="chg"><span class="pill-chg up">+6.4%</span></td></tr>
+              <tr><td><b>TGT</b><span>Raised outlook</span></td><td class="chg"><span class="pill-chg up">+5.1%</span></td></tr>
+              <tr><td><b>HPQ</b><span>Weak guide</span></td><td class="chg"><span class="pill-chg down">−4.8%</span></td></tr>
+              <tr><td><b>ADSK</b><span>Beat, reaffirmed</span></td><td class="chg"><span class="pill-chg up">+3.1%</span></td></tr>
+              <tr><td><b>ZM</b><span>Revenue miss</span></td><td class="chg"><span class="pill-chg down">−2.7%</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <div class="promo">
+          <p class="eyebrow" style="color:var(--teal-bright)">Alphyx Pro</p>
+          <h3>Earnings briefs in your inbox, before the call.</h3>
+          <ul>
+            <li>A one-page brief for every stock you follow</li>
+            <li>Alerts the moment results hit</li>
+            <li>10 years of beats, misses and reactions</li>
+          </ul>
+          <a class="btn btn-primary" href="pricing.html">Try 14 days free</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/stocks.js"></script>
+<script>
+  // Earnings calendar: day, time-of-day filter, sort
+  (() => {
+    // day: 0 = Mon … 4 = Fri · rev in $B · move = options-implied move %
+    const REPORTS = [
+      { s: "ZS",   n: "Zscaler",                 day: 0, t: "amc", eps: 0.86, rev: 0.78, cap: 44,  move: 8.9,  score: 3.62 },
+      { s: "SAIC", n: "Science Applications",    day: 0, t: "bmo", eps: 2.11, rev: 1.92, cap: 6,   move: 7.4,  score: 3.10 },
+      { s: "CRM",  n: "Salesforce",              day: 1, t: "amc", eps: 2.44, rev: 10.1, cap: 238, move: 6.8 },
+      { s: "CRWD", n: "CrowdStrike",             day: 1, t: "amc", eps: 0.94, rev: 1.21, cap: 118, move: 8.1,  score: 4.05 },
+      { s: "MRVL", n: "Marvell Technology",      day: 1, t: "amc", eps: 0.74, rev: 2.08, cap: 97,  move: 10.2, score: 3.88 },
+      { s: "BF.B", n: "Brown-Forman",            day: 1, t: "bmo", eps: 0.48, rev: 1.08, cap: 14,  move: 5.6,  score: 2.41 },
+      { s: "AMBA", n: "Ambarella",               day: 1, t: "amc", eps: 0.18, rev: 0.10, cap: 3,   move: 12.4, score: 3.20 },
+      { s: "DLTR", n: "Dollar Tree",             day: 2, t: "bmo", eps: 1.08, rev: 4.69, cap: 22,  move: 7.0,  score: 3.04 },
+      { s: "SNOW", n: "Snowflake",               day: 2, t: "amc", eps: 0.31, rev: 1.17, cap: 72,  move: 9.6,  score: 3.33 },
+      { s: "OKTA", n: "Okta",                    day: 2, t: "amc", eps: 0.79, rev: 0.73, cap: 16,  move: 9.3,  score: 3.51 },
+      { s: "DOCU", n: "DocuSign",                day: 2, t: "amc", eps: 0.92, rev: 0.80, cap: 16,  move: 10.8, score: 3.14 },
+      { s: "AVGO", n: "Broadcom",                day: 3, t: "amc", eps: 1.88, rev: 17.4, cap: 1490, move: 6.2 },
+      { s: "LULU", n: "Lululemon Athletica",     day: 3, t: "amc", eps: 2.71, rev: 2.48, cap: 22,  move: 9.8 },
+      { s: "COST", n: "Costco Wholesale",        day: 3, t: "amc", eps: 4.27, rev: 66.9, cap: 421, move: 3.4 },
+      { s: "DG",   n: "Dollar General",          day: 3, t: "bmo", eps: 0.96, rev: 10.6, cap: 21,  move: 8.2,  score: 2.66 },
+      { s: "KR",   n: "Kroger",                  day: 3, t: "bmo", eps: 1.04, rev: 33.8, cap: 46,  move: 4.1,  score: 3.72 },
+      { s: "ULTA", n: "Ulta Beauty",             day: 3, t: "amc", eps: 5.21, rev: 2.71, cap: 24,  move: 6.9,  score: 3.80 },
+      { s: "HPE",  n: "Hewlett Packard Ent.",    day: 3, t: "amc", eps: 0.58, rev: 9.33, cap: 30,  move: 7.5,  score: 3.25 },
+      { s: "GIS",  n: "General Mills",           day: 4, t: "bmo", eps: 1.22, rev: 5.16, cap: 30,  move: 3.9,  score: 2.58 },
+      { s: "VRNT", n: "Verint Systems",          day: 4, t: "bmo", eps: 0.71, rev: 0.23, cap: 1.3, move: 11.6, score: 2.94 },
+    ];
+    REPORTS.forEach((r) => { if (r.score == null) r.score = (STOCKS.find((x) => x.s === r.s) || {}).score ?? 3; });
+
+    const rowsEl = document.getElementById("ec-rows");
+    const empty = document.getElementById("ec-empty");
+    const countEl = document.getElementById("ec-count");
+    const dayBtns = document.querySelectorAll(".week [data-day]");
+    const whenBtns = document.querySelectorAll("[data-when]");
+    const sortSel = document.getElementById("ec-sort");
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+    let day = "all", when = "all";
+
+    dayBtns.forEach((b) => {
+      const n = b.dataset.day === "all" ? REPORTS.length : REPORTS.filter((r) => String(r.day) === b.dataset.day).length;
+      b.querySelector("span").textContent = n + (n === 1 ? " report" : " reports");
+    });
+
+    const money = (v) => (v >= 1 ? `$${v.toFixed(2)}B` : `$${Math.round(v * 1000)}M`);
+    function render() {
+      const list = REPORTS.filter((r) => (day === "all" || String(r.day) === day) && (when === "all" || r.t === when));
+      const key = sortSel.value;
+      list.sort((a, b) => b[key] - a[key]);
+      rowsEl.innerHTML = list.map((r) => {
+        const [lbl, cls] = ratingLabel(r.score);
+        const t = r.t === "bmo" ? `<span class="when bmo">☀ Before open</span>` : `<span class="when amc">☾ After close</span>`;
+        return `<tr><td><a href="symbol.html?s=${r.s}"><b>${r.s}</b><span>${r.n}</span></a></td>
+          <td>${day === "all" ? `<span class="ec-day">${DAYS[r.day]}</span>` : ""}${t}</td>
+          <td class="r">$${r.eps.toFixed(2)}</td><td class="r">${money(r.rev)}</td>
+          <td class="r"><span class="mv">±${r.move.toFixed(1)}%</span></td>
+          <td><span class="rating ${cls}">${lbl}</span></td></tr>`;
+      }).join("");
+      empty.hidden = list.length > 0;
+      countEl.textContent = `${list.length} of ${REPORTS.length} reports this week shown. Implied move is the expected one-day swing priced into options before the report.`;
+      dayBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.day === day));
+      whenBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.when === when));
+    }
+    dayBtns.forEach((b) => b.addEventListener("click", () => { day = b.dataset.day; render(); }));
+    whenBtns.forEach((b) => b.addEventListener("click", () => { when = b.dataset.when; render(); }));
+    sortSel.addEventListener("change", render);
+    render();
+  })();
+</script>
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

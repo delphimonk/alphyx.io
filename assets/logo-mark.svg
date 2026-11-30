@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Alphyx Insights">
+  <circle cx="60" cy="60" r="60" fill="#13202f"/>
+  <text x="22" y="86" font-family="Instrument Sans, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="76" fill="#f1efe8" letter-spacing="-2">a</text>
+  <path d="M74 86 L96 64 M82 62 H97 V77" stroke="#3a9aa3" stroke-width="9" fill="none" stroke-linecap="square"/>
+</svg>

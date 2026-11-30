@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETFs | Alphyx Insights</title>
+<meta name="description" content="Independent stock research, data and analysis that finds the edge in plain sight.">
+<meta property="og:title" content="Alphyx Insights | Look closer.">
+<meta property="og:description" content="Independent research that finds the edge in plain sight.">
+<meta name="theme-color" content="#111c2b">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ═════════ HEADER ═════════ -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="Alphyx Insights home">
+      <img src="assets/logo-mark.svg" alt="">
+      <span class="brand-name">Alphyx <span>Insights</span></span>
+    </a>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search symbols, analysts, keywords" aria-label="Search">
+      <kbd>/</kbd>
+    </label>
+    <div class="header-actions">
+      <button class="icon-btn hide-sm" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="#">Sign in</a>
+      <a class="btn btn-primary" href="pricing.html">Start free trial</a>
+      <button class="icon-btn menu-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="dividends.html">Dividends</a></li>
+        <li><a class="active" href="etfs.html">ETFs</a></li>
+        <li><a href="screener.html">Screeners</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="ratings.html">Alphyx Ratings</a></li>
+        <li><a class="premium" href="pricing.html">Alphyx Pro ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>ETFs</span></nav>
+    <header class="scr-head">
+      <div>
+        <p class="eyebrow">ETFs &amp; funds</p>
+        <h1>ETFs, looked through</h1>
+        <p>Every fund is a basket. See what's inside, what it costs, and how much two funds really overlap.</p>
+      </div>
+      <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span>
+    </header>
+
+    <!-- Categories -->
+    <div class="presets" role="group" aria-label="Category" id="etf-cats">
+      <button type="button" class="preset" data-cat="all" aria-pressed="true"><b>All ETFs</b><span>Every fund we track</span></button>
+      <button type="button" class="preset" data-cat="Broad market" aria-pressed="false"><b>Broad market</b><span>Total market, S&amp;P 500</span></button>
+      <button type="button" class="preset" data-cat="Sector" aria-pressed="false"><b>Sector</b><span>One slice of the market</span></button>
+      <button type="button" class="preset" data-cat="Dividend" aria-pressed="false"><b>Dividend</b><span>Income-focused stocks</span></button>
+      <button type="button" class="preset" data-cat="Bond" aria-pressed="false"><b>Bond</b><span>Treasuries, aggregate</span></button>
+      <button type="button" class="preset" data-cat="International" aria-pressed="false"><b>International</b><span>Developed and emerging</span></button>
+      <button type="button" class="preset" data-cat="Thematic" aria-pressed="false"><b>Thematic</b><span>Innovation, clean energy</span></button>
+      <button type="button" class="preset" data-cat="Commodity" aria-pressed="false"><b>Commodity</b><span>Gold and more</span></button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="an-toolbar" style="border:0;margin-bottom:8px">
+          <p class="an-count" id="etf-count" style="padding-top:6px"></p>
+          <p class="an-count">Tick up to 3 funds to compare</p>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <table class="rt-table etf-table">
+            <thead><tr>
+              <th scope="col" class="cmp-col"><span class="sr">Compare</span></th>
+              <th scope="col"><button class="th-sort" data-key="s">Fund</button></th>
+              <th scope="col" class="r"><button class="th-sort" data-key="er">Expense</button></th>
+              <th scope="col" class="r"><button class="th-sort" data-key="aum">Assets</button></th>
+              <th scope="col" class="r"><button class="th-sort" data-key="ytd">YTD</button></th>
+              <th scope="col" class="r"><button class="th-sort" data-key="y1">1 yr</button></th>
+              <th scope="col" class="r"><button class="th-sort" data-key="yld">Yield</button></th>
+              <th scope="col" class="r"><button class="th-sort" data-key="top10">Top 10</button></th>
+            </tr></thead>
+            <tbody id="etf-rows"></tbody>
+          </table>
+        </div>
+        <p class="rt-note">Expense is the yearly fee as a share of your investment. Top 10 is how much of the fund sits in its ten largest holdings; higher means more concentrated.</p>
+
+        <!-- Compare -->
+        <section class="card compare-box" id="cmp" hidden aria-labelledby="cmp-h">
+          <div class="card-head"><h3 id="cmp-h">Compare funds</h3><button type="button" class="follow" id="cmp-clear">Clear</button></div>
+          <div style="overflow-x:auto"><table class="rt-table cmp-etf" id="cmp-table"></table></div>
+          <div class="overlap" id="cmp-overlap"></div>
+        </section>
+
+        <!-- Analysis -->
+        <div class="section-head"><h2>ETF analysis</h2><a href="analysis.html#etf">More ↗</a></div>
+        <ul class="feed">
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">ETF analysis</span><a class="chip" href="symbol.html?s=SMH">SMH <span class="up">+1.4%</span></a><span class="rating r-buy">Buy</span></div>
+              <h3><a href="article.html">Concentration risk in semiconductor ETFs is higher than the label suggests</a></h3>
+              <div class="meta"><b>Quiet Signal Capital</b><span class="sep"></span><span>6h ago</span><span class="sep"></span><span>29 comments</span></div>
+            </div>
+            <div class="thumb" data-thumb="smh" data-dir="up"></div>
+          </li>
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">ETF analysis</span><a class="chip" href="symbol.html?s=SCHD">SCHD <span class="up">+0.3%</span></a><a class="chip" href="symbol.html?s=VIG">VIG <span class="up">+0.4%</span></a></div>
+              <h3><a href="article.html">Dividend ETFs compared: yield, growth and what the rebalance rules hide</a></h3>
+              <div class="meta"><b>Northgate Research</b><span class="sep"></span><span>2 days ago</span><span class="sep"></span><span>17 comments</span></div>
+            </div>
+            <div class="thumb" data-thumb="schd" data-dir="up"></div>
+          </li>
+          <li class="feed-item">
+            <div>
+              <div class="chip-row"><span class="tag">ETF analysis</span><a class="chip" href="symbol.html?s=SPY">SPY <span class="up">+0.6%</span></a><a class="chip" href="symbol.html?s=VOO">VOO <span class="up">+0.6%</span></a></div>
+              <h3><a href="article.html">Same index, different fee: when switching S&amp;P 500 funds is worth the tax bill</a></h3>
+              <div class="meta"><b>Alphyx Research</b><span class="sep"></span><span>4 days ago</span><span class="sep"></span><span>83 comments</span></div>
+            </div>
+            <div class="thumb" data-thumb="spy" data-dir="up"></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head"><h3>Fund flows this week</h3></div>
+          <div class="card-body">
+            <table class="q-table flows">
+              <tr><td><b>VOO</b><span>Vanguard S&amp;P 500</span></td><td class="num"><span class="up">+$6.2B</span></td></tr>
+              <tr><td><b>SPY</b><span>SPDR S&amp;P 500</span></td><td class="num"><span class="up">+$3.8B</span></td></tr>
+              <tr><td><b>SGOV</b><span>0–3 month Treasury</span></td><td class="num"><span class="up">+$1.4B</span></td></tr>
+              <tr><td><b>TLT</b><span>20+ year Treasury</span></td><td class="num"><span class="down">−$1.1B</span></td></tr>
+              <tr><td><b>XLE</b><span>Energy Select</span></td><td class="num"><span class="down">−$0.6B</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>What to check before you buy</h3></div>
+          <div class="card-body">
+            <ol class="trend-list">
+              <li><div>Expense ratio<div class="meta">0.03% vs 0.75% is $72 a year on $10,000.</div></div></li>
+              <li><div>What it actually holds<div class="meta">Names can mislead. Look at the top 10.</div></div></li>
+              <li><div>Overlap with what you own<div class="meta">Two funds can be mostly the same stocks.</div></div></li>
+              <li><div>Size and trading volume<div class="meta">Small funds can close or trade at wide spreads.</div></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <div class="promo">
+          <p class="eyebrow" style="color:var(--teal-bright)">Alphyx Pro</p>
+          <h3>See every holding in every fund.</h3>
+          <ul>
+            <li>Full holdings and overlap for 2,000+ ETFs</li>
+            <li>Check overlap against your portfolio</li>
+            <li>Alerts on fee and index changes</li>
+          </ul>
+          <a class="btn btn-primary" href="pricing.html">Try 14 days free</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>
+  (() => {
+    // er = expense ratio % · aum $B · ytd/y1 total return % · yld % · n = holdings · top10 % · h = largest holdings [symbol, weight %]
+    const ETFS = [
+      { s: "VOO",  n: "Vanguard S&P 500 ETF",              cat: "Broad market",  er: 0.03, aum: 702, ytd: 17.8, y1: 22.4, yld: 1.21, cnt: 504,  top10: 37.9, h: [["NVDA",7.4],["MSFT",6.6],["AAPL",6.2],["AMZN",4.0],["META",2.9],["AVGO",2.6],["GOOGL",2.2]] },
+      { s: "SPY",  n: "SPDR S&P 500 ETF Trust",            cat: "Broad market",  er: 0.0945, aum: 641, ytd: 17.7, y1: 22.3, yld: 1.15, cnt: 504, top10: 37.9, h: [["NVDA",7.4],["MSFT",6.6],["AAPL",6.2],["AMZN",4.0],["META",2.9],["AVGO",2.6],["GOOGL",2.2]] },
+      { s: "VTI",  n: "Vanguard Total Stock Market ETF",   cat: "Broad market",  er: 0.03, aum: 523, ytd: 17.1, y1: 21.8, yld: 1.22, cnt: 3580, top10: 32.4, h: [["NVDA",6.3],["MSFT",5.7],["AAPL",5.3],["AMZN",3.4],["META",2.5],["AVGO",2.2],["GOOGL",1.9]] },
+      { s: "QQQ",  n: "Invesco QQQ Trust",                 cat: "Broad market",  er: 0.20, aum: 362, ytd: 21.4, y1: 27.9, yld: 0.55, cnt: 101,  top10: 51.6, h: [["NVDA",9.6],["MSFT",8.6],["AAPL",8.1],["AVGO",5.6],["AMZN",5.4],["META",3.8],["GOOGL",2.9]] },
+      { s: "IWM",  n: "iShares Russell 2000 ETF",          cat: "Broad market",  er: 0.19, aum: 71,  ytd: 9.8,  y1: 14.2, yld: 1.08, cnt: 1971, top10: 3.6 },
+      { s: "XLK",  n: "Technology Select Sector SPDR",     cat: "Sector",        er: 0.08, aum: 81,  ytd: 24.6, y1: 31.2, yld: 0.61, cnt: 69,   top10: 62.4, h: [["NVDA",14.8],["MSFT",13.1],["AAPL",12.4],["AVGO",5.3],["ORCL",3.4],["CRM",2.1],["AMD",2.0]] },
+      { s: "SMH",  n: "VanEck Semiconductor ETF",          cat: "Sector",        er: 0.35, aum: 28,  ytd: 29.1, y1: 38.5, yld: 0.38, cnt: 26,   top10: 72.8, h: [["NVDA",20.1],["TSM",11.4],["AVGO",8.2],["AMD",4.6],["ASML",4.4],["QCOM",4.2],["MU",4.1]] },
+      { s: "XLF",  n: "Financial Select Sector SPDR",      cat: "Sector",        er: 0.08, aum: 52,  ytd: 18.4, y1: 26.0, yld: 1.32, cnt: 73,   top10: 55.3 },
+      { s: "XLE",  n: "Energy Select Sector SPDR",         cat: "Sector",        er: 0.08, aum: 30,  ytd: -2.1, y1: 1.4,  yld: 3.18, cnt: 23,   top10: 74.1 },
+      { s: "SCHD", n: "Schwab U.S. Dividend Equity ETF",   cat: "Dividend",      er: 0.06, aum: 72,  ytd: 6.2,  y1: 9.1,  yld: 3.72, cnt: 103,  top10: 40.6, h: [["CVX",4.3],["VZ",4.2],["ABBV",4.1],["KO",4.0],["PEP",3.9],["MO",3.9],["HD",3.8]] },
+      { s: "VIG",  n: "Vanguard Dividend Appreciation ETF", cat: "Dividend",     er: 0.05, aum: 95,  ytd: 13.9, y1: 17.6, yld: 1.66, cnt: 338,  top10: 30.2, h: [["AVGO",5.1],["MSFT",4.6],["AAPL",4.3],["JPM",3.9],["LLY",3.2],["V",2.7],["XOM",2.6]] },
+      { s: "VYM",  n: "Vanguard High Dividend Yield ETF",  cat: "Dividend",      er: 0.06, aum: 64,  ytd: 12.1, y1: 15.3, yld: 2.71, cnt: 581,  top10: 22.8, h: [["AVGO",4.8],["JPM",3.9],["XOM",2.6],["JNJ",2.2],["HD",2.0],["PG",2.0],["ABBV",1.9]] },
+      { s: "BND",  n: "Vanguard Total Bond Market ETF",    cat: "Bond",          er: 0.03, aum: 135, ytd: 4.9,  y1: 6.1,  yld: 3.82, cnt: 11240, top10: 4.1 },
+      { s: "AGG",  n: "iShares Core U.S. Aggregate Bond",  cat: "Bond",          er: 0.03, aum: 130, ytd: 4.8,  y1: 6.0,  yld: 3.79, cnt: 12460, top10: 4.6 },
+      { s: "TLT",  n: "iShares 20+ Year Treasury Bond",    cat: "Bond",          er: 0.15, aum: 55,  ytd: 2.3,  y1: 3.8,  yld: 4.31, cnt: 42,   top10: 39.8 },
+      { s: "VXUS", n: "Vanguard Total International Stock", cat: "International", er: 0.05, aum: 95, ytd: 21.6, y1: 19.8, yld: 2.88, cnt: 8590, top10: 9.7 },
+      { s: "VEA",  n: "Vanguard FTSE Developed Markets",   cat: "International", er: 0.03, aum: 151, ytd: 22.4, y1: 20.1, yld: 2.95, cnt: 3920, top10: 10.4 },
+      { s: "EEM",  n: "iShares MSCI Emerging Markets",     cat: "International", er: 0.70, aum: 18,  ytd: 19.2, y1: 17.0, yld: 2.21, cnt: 1210, top10: 26.5 },
+      { s: "ARKK", n: "ARK Innovation ETF",                cat: "Thematic",      er: 0.75, aum: 6.4, ytd: 31.8, y1: 42.6, yld: 0,    cnt: 34,   top10: 61.0 },
+      { s: "ICLN", n: "iShares Global Clean Energy",       cat: "Thematic",      er: 0.40, aum: 1.9, ytd: 14.5, y1: 6.2,  yld: 1.62, cnt: 102,  top10: 48.7 },
+      { s: "GLD",  n: "SPDR Gold Shares",                  cat: "Commodity",     er: 0.40, aum: 101, ytd: 38.4, y1: 41.2, yld: 0,    cnt: 1,    top10: 100 },
+    ];
+    const $ = (id) => document.getElementById(id);
+    let cat = "all", sort = { key: "aum", dir: -1 };
+    const picked = new Set();
+    const pct = (v, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}%`;
+    const aum = (b) => (b >= 1 ? `$${b >= 10 ? Math.round(b) : b.toFixed(1)}B` : `$${Math.round(b * 1000)}M`);
+    // 2 decimals, or 4 when the fee needs it (e.g. 0.0945%)
+    const er = (v) => { const s4 = v.toFixed(4).replace(/0+$/, ""); return (s4.split(".")[1].length > 2 ? s4 : v.toFixed(2)) + "%"; };
+
+    function render() {
+      const list = ETFS.filter((e) => cat === "all" || e.cat === cat).sort((a, b) => {
+        const k = sort.key;
+        return k === "s" ? a.s.localeCompare(b.s) * sort.dir : (a[k] - b[k]) * sort.dir;
+      });
+      $("etf-rows").innerHTML = list.map((e) => `<tr class="${picked.has(e.s) ? "on" : ""}">
+        <td class="cmp-col"><input type="checkbox" data-pick="${e.s}" aria-label="Compare ${e.s}" ${picked.has(e.s) ? "checked" : ""} ${!picked.has(e.s) && picked.size >= 3 ? "disabled" : ""}></td>
+        <td><a href="symbol.html?s=${e.s}"><b>${e.s}</b><span>${e.n}</span></a></td>
+        <td class="r"><span class="er ${e.er <= 0.1 ? "lo" : e.er >= 0.5 ? "hi" : ""}">${er(e.er)}</span></td>
+        <td class="r">${aum(e.aum)}</td>
+        <td class="r ${e.ytd >= 0 ? "up" : "down"}">${pct(e.ytd)}</td>
+        <td class="r ${e.y1 >= 0 ? "up" : "down"}">${pct(e.y1)}</td>
+        <td class="r">${e.yld ? e.yld.toFixed(2) + "%" : "—"}</td>
+        <td class="r"><span class="conc"><i style="width:${e.top10}%"></i></span>${e.top10.toFixed(0)}%</td></tr>`).join("");
+      $("etf-count").textContent = `${list.length} fund${list.length === 1 ? "" : "s"}${cat === "all" ? "" : " · " + cat}`;
+      document.querySelectorAll(".th-sort").forEach((b) => {
+        b.dataset.dir = b.dataset.key === sort.key ? (sort.dir > 0 ? "asc" : "desc") : "";
+        b.closest("th").setAttribute("aria-sort", b.dataset.key === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
+      });
+      document.querySelectorAll("#etf-cats [data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+      renderCompare();
+    }
+
+    function overlap(a, b) {
+      if (!a.h || !b.h) return null;
+      const wb = Object.fromEntries(b.h);
+      return a.h.reduce((sum, [s, w]) => sum + (wb[s] ? Math.min(w, wb[s]) : 0), 0);
+    }
+
+    function renderCompare() {
+      const box = $("cmp"), sel = ETFS.filter((e) => picked.has(e.s));
+      box.hidden = sel.length < 2;
+      if (sel.length < 2) return;
+      const best = (k, low) => { const v = sel.map((e) => e[k]); return low ? Math.min(...v) : Math.max(...v); };
+      const ROWS = [
+        ["Category", (e) => e.cat],
+        ["Expense ratio", (e) => er(e.er), "er", true],
+        ["Yearly fee on $10,000", (e) => `$${(e.er * 100).toFixed(0)}`, "er", true],
+        ["Assets", (e) => aum(e.aum), "aum"],
+        ["YTD return", (e) => pct(e.ytd), "ytd"],
+        ["1-year return", (e) => pct(e.y1), "y1"],
+        ["Yield", (e) => (e.yld ? e.yld.toFixed(2) + "%" : "—"), "yld"],
+        ["Holdings", (e) => e.cnt.toLocaleString("en-US")],
+        ["Top 10 weight", (e) => e.top10.toFixed(0) + "%", "top10", true],
+        ["Largest holdings", (e) => (e.h ? e.h.slice(0, 5).map(([s, w]) => `<span class="hold">${s} <i>${w}%</i></span>`).join("") : '<span class="muted">Pro</span>')],
+      ];
+      $("cmp-table").innerHTML = `<thead><tr><th></th>${sel.map((e) => `<th><b>${e.s}</b><button type="button" class="x" data-unpick="${e.s}" aria-label="Remove ${e.s}">×</button></th>`).join("")}</tr></thead><tbody>` +
+        ROWS.map(([label, f, k, low]) => {
+          const b = k ? best(k, low) : null;
+          return `<tr><th scope="row">${label}</th>${sel.map((e) => `<td class="${k && sel.length > 1 && e[k] === b ? "best" : ""}">${f(e)}</td>`).join("")}</tr>`;
+        }).join("") + "</tbody>";
+      const pairs = [];
+      for (let i = 0; i < sel.length; i++) for (let j = i + 1; j < sel.length; j++) pairs.push([sel[i], sel[j]]);
+      $("cmp-overlap").innerHTML = `<h4>Overlap in largest holdings</h4>` + pairs.map(([a, b]) => {
+        const o = overlap(a, b);
+        return `<div class="ov"><span>${a.s} + ${b.s}</span>${o == null ? '<span class="muted">Full holdings with Pro</span>' : `<span class="ov-bar"><i style="width:${Math.min(o * 2, 100)}%"></i></span><b>${o.toFixed(1)}%</b>`}</div>`;
+      }).join("") + `<p class="rt-note">Share of each fund's weight held in common, counting only the seven largest holdings shown. Full overlap is usually higher.</p>`;
+    }
+
+    document.querySelectorAll("#etf-cats [data-cat]").forEach((b) => b.addEventListener("click", () => { cat = b.dataset.cat; render(); }));
+    document.querySelectorAll(".th-sort").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.key;
+      sort = { key: k, dir: sort.key === k ? -sort.dir : (k === "s" || k === "er" || k === "top10" ? 1 : -1) };
+      render();
+    }));
+    $("etf-rows").addEventListener("change", (e) => {
+      const s = e.target.dataset.pick; if (!s) return;
+      e.target.checked ? picked.add(s) : picked.delete(s);
+      render();
+    });
+    $("cmp").addEventListener("click", (e) => {
+      const s = e.target.closest("[data-unpick]")?.dataset.unpick;
+      if (s) { picked.delete(s); render(); }
+    });
+    $("cmp-clear").addEventListener("click", () => { picked.clear(); render(); });
+
+    // Start with a useful comparison
+    ["VOO", "QQQ"].forEach((s) => picked.add(s));
+    const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const match = [...document.querySelectorAll("#etf-cats [data-cat]")].find((b) => b.dataset.cat.toLowerCase().replace(/\s+/g, "-") === h);
+    if (match) cat = match.dataset.cat;
+    render();
+  })();
+</script>
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-mark.svg" alt=""><span class="brand-name">Alphyx <span>Insights</span></span></a>
+        <p>Independent research that finds the edge in plain sight. <span class="arrow">Look closer ↗</span></p>
+      </div>
+      <div><h4>Research</h4><ul><li><a href="analysis.html">Analysis</a></li><li><a href="ratings.html">Alphyx Ratings</a></li><li><a href="screener.html">Screeners</a></li><li><a href="earnings.html">Earnings</a></li></ul></div>
+      <div><h4>Markets</h4><ul><li><a href="news.html">News</a></li><li><a href="dividends.html">Dividends</a></li><li><a href="etfs.html">ETFs</a></li><li><a href="#">Crypto</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Write for Alphyx</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://x.com/alphyxinsights">X · @alphyxinsights</a></li><li><a href="#">Newsletter</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alphyx Insights</span>
+      <span class="disclaimer">Content is for informational purposes only and is not investment advice. Market data shown is illustrative.</span>
+      <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
