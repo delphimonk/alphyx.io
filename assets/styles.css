@@ -1405,3 +1405,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* hidden always wins over component display rules */
 [hidden] { display: none !important; }
+
+/* Live data tag */
+.demo-tag.live-tag { color: var(--up) !important; border-color: color-mix(in srgb, var(--up) 45%, transparent) !important; }

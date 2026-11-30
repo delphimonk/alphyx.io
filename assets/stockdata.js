@@ -79,7 +79,9 @@ function stockProfile(sym) {
   const st = STOCKS.find((x) => x.s === sym);
   if (!st) return null;
   const p = generateProfile(st);
-  return sym === "AVGO" ? Object.assign(p, AVGO_OVERRIDES) : p;
+  if (sym === "AVGO") Object.assign(p, AVGO_OVERRIDES);
+  // Real figures from data/live (assets/live.js) replace demo ones wherever they exist
+  return typeof LIVE !== "undefined" && LIVE ? LIVE.applyProfile(p) : p;
 }
 
 function generateProfile(st) {

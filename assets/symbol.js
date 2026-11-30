@@ -41,7 +41,7 @@
     <div class="sym-price">
       <span class="px">${usd(P.px)}</span>
       <span class="chg ${ud(P.chg)}">${P.chg >= 0 ? "+" : "−"}$${Math.abs(P.chgAbs).toFixed(2)} (${pct(P.chg, 2)})</span>
-      <span class="when">As of Nov 30, 2026, 11:42 AM ET · <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span></span>
+      <span class="when">${P.live ? `Updated ${new Date(P.live.priceAsOf).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · delayed` : "As of Nov 30, 2026, 11:42 AM ET"} · <span class="demo-tag" style="color:var(--text-3);border-color:var(--line-strong)">Demo data</span></span>
     </div>
     <div class="sym-actions">
       <a class="btn btn-outline" href="portfolio.html">+ Watchlist</a>
@@ -97,7 +97,7 @@
     <section class="card">
       <div class="card-head"><h3>Peer comparison</h3><a href="screener.html">Compare more ↗</a></div>
       <div class="card-body table-scroll"><table class="data-table compact">
-        <thead><tr><th>Symbol</th><th>Price</th><th>1D</th><th>Mkt cap</th><th>P/E (FWD)</th><th>Rating</th></tr></thead>
+        <thead><tr><th>Symbol</th><th>Price</th><th>1D</th><th>Mkt cap</th><th>${P.live ? "P/E (TTM)" : "P/E (FWD)"}</th><th>Rating</th></tr></thead>
         <tbody>${peerRow(self, true)}${P.peers.map((s) => peerRow(s)).join("")}</tbody>
       </table></div>
     </section>
@@ -148,7 +148,7 @@
   $("p-financials").innerHTML = `
     <section class="card">
       <div class="card-head"><h3>Revenue and net income</h3>
-        <div class="range" id="fin-period" role="group" aria-label="Period"><button data-per="annual" aria-pressed="true">Annual</button><button data-per="quarterly" aria-pressed="false">Quarterly</button></div>
+        ${P.qtr ? '<div class="range" id="fin-period" role="group" aria-label="Period"><button data-per="annual" aria-pressed="true">Annual</button><button data-per="quarterly" aria-pressed="false">Quarterly</button></div>' : '<span class="an-count">Annual</span>'}
       </div>
       <div class="card-body">
         <div class="legend"><span><i style="background:var(--teal)"></i>Revenue</span><span><i style="background:var(--up)"></i>Net income</span></div>
@@ -172,10 +172,10 @@
       <div><p class="eyebrow">Next earnings · ${N.label}</p><h3>${N.when}</h3>
         <p class="muted">${N.call} <a href="earnings.html" style="color:var(--teal);font-weight:600">Earnings calendar ↗</a></p></div>
       <dl class="er-kpis">
-        <div><dt>EPS estimate</dt><dd>${usd(N.eps)}</dd></div>
-        <div><dt>Revenue estimate</dt><dd>${fmtBig(N.rev)}</dd></div>
-        <div><dt>Implied move</dt><dd>±${N.move.toFixed(1)}%</dd></div>
-        <div><dt>Revisions, 90 days</dt><dd><span class="up">${N.up} up</span> · <span class="down">${N.down} down</span></dd></div>
+        <div><dt>EPS estimate</dt><dd>${N.eps != null ? usd(N.eps) : "—"}</dd></div>
+        <div><dt>Revenue estimate</dt><dd>${N.rev != null ? fmtBig(N.rev) : "—"}</dd></div>
+        <div><dt>Implied move</dt><dd>${N.move != null ? `±${N.move.toFixed(1)}%` : "—"}</dd></div>
+        <div><dt>Revisions, 90 days</dt><dd>${N.up != null ? `<span class="up">${N.up} up</span> · <span class="down">${N.down} down</span>` : "—"}</dd></div>
       </dl>
     </section>
     <section class="card">
@@ -183,10 +183,10 @@
       <div class="card-body"><svg class="mini-chart" id="eps-chart" role="img" aria-label="EPS estimate versus actual, last 8 quarters"></svg></div>
     </section>
     <section class="card">
-      <div class="card-head"><h3>Earnings history</h3><span class="an-count">Beat EPS ${P.beats} of last 8 quarters</span></div>
+      <div class="card-head"><h3>Earnings history</h3><span class="an-count">${P.epsNote || `Beat EPS ${P.beats} of last 8 quarters`}</span></div>
       <div class="table-scroll"><table class="data-table">
         <thead><tr><th>Quarter</th><th>Reported</th><th>EPS est.</th><th>EPS actual</th><th>Surprise</th><th>Revenue</th><th>Rev. surprise</th><th>Next-day move</th></tr></thead>
-        <tbody>${[...P.eps].reverse().map((e) => { const s = (e[3] / e[2] - 1) * 100 * Math.sign(e[2] || 1); const c = (v) => `<span class="${ud(v)}">${pct(v)}</span>`; return `<tr><td><b>${e[0]}</b></td><td class="muted">${e[1]}</td><td>${usd(e[2])}</td><td><b>${usd(e[3])}</b></td><td>${c(s)}</td><td>${fmtBig(e[4])}</td><td>${c(e[5])}</td><td>${c(e[6])}</td></tr>`; }).join("")}</tbody>
+        <tbody>${[...P.eps].reverse().map((e) => { const s = (e[3] / e[2] - 1) * 100 * Math.sign(e[2] || 1); const c = (v) => (v == null ? "—" : `<span class="${ud(v)}">${pct(v)}</span>`); return `<tr><td><b>${e[0]}</b></td><td class="muted">${e[1]}</td><td>${usd(e[2])}</td><td><b>${usd(e[3])}</b></td><td>${c(s)}</td><td>${e[4] != null ? fmtBig(e[4]) : "—"}</td><td>${c(e[5])}</td><td>${c(e[6])}</td></tr>`; }).join("")}</tbody>
       </table></div>
     </section>`;
 
@@ -195,7 +195,7 @@
   $("p-dividends").innerHTML = D ? `
     <section class="card"><dl class="stat-grid">
       <div class="stat"><dt>Annual payout (FWD)</dt><dd>${usd(D.annual)}</dd></div><div class="stat"><dt>Yield (FWD)</dt><dd>${D.yld.toFixed(2)}%</dd></div>
-      <div class="stat"><dt>Payout ratio</dt><dd>${D.payout}%</dd></div><div class="stat"><dt>Safety grade</dt><dd><b class="sg ${gradeClass(D.safety)}">${pretty(D.safety)}</b></dd></div>
+      <div class="stat"><dt>Payout ratio</dt><dd>${D.payout === "—" ? "—" : D.payout + "%"}</dd></div><div class="stat"><dt>Safety grade${P.live ? " (demo)" : ""}</dt><dd><b class="sg ${gradeClass(D.safety)}">${pretty(D.safety)}</b></dd></div>
       <div class="stat"><dt>5Y growth (CAGR)</dt><dd class="${D.g5 > 0 ? "up" : ""}">${D.g5 > 0 ? "+" + D.g5.toFixed(1) + "%" : "—"}</dd></div><div class="stat"><dt>Years of raises</dt><dd>${D.years}</dd></div>
       <div class="stat"><dt>Frequency</dt><dd>${D.freq}</dd></div><div class="stat"><dt>Next ex-date</dt><dd>${D.ex}</dd></div>
     </dl></section>
@@ -216,7 +216,7 @@
   const V = P.val;
   $("p-valuation").innerHTML = `
     <section class="card val-call"><span class="rating ${gradeClass(V.grade) === "g-a" ? "r-buy" : gradeClass(V.grade) === "g-d" ? "r-sell" : "r-hold"}">Valuation ${pretty(V.grade)}</span><p>${V.text}</p></section>
-    ${V.pe ? `<section class="card">
+    ${V.pe && !V.noChart ? `<section class="card">
       <div class="card-head"><h3>Forward P/E, 5 years</h3><div class="legend" style="margin:0"><span><i style="background:var(--teal)"></i>${P.s}</span><span><i class="dash"></i>5Y average</span></div></div>
       <div class="card-body"><svg class="mini-chart tall" id="pe-chart" role="img" aria-label="Forward P/E over five years with five-year average"></svg></div>
     </section>` : ""}
@@ -321,7 +321,7 @@
   }
 
   // ───────── Financial tables ─────────
-  const fmtFin = (v, t) => (t === "eps" ? usd(v) : t === "pct" ? `${v.toFixed(1)}%` : t === "x" ? `${v.toFixed(2)}x` : `${v < 0 ? "−" : ""}$${Math.abs(v).toFixed(Math.abs(v) < 1 ? 2 : 1)}`);
+  const fmtFin = (v, t) => (v == null || !isFinite(v) ? "—" : t === "eps" ? usd(v) : t === "pct" ? `${v.toFixed(1)}%` : t === "x" ? `${v.toFixed(2)}x` : `${v < 0 ? "−" : ""}$${Math.abs(v).toFixed(Math.abs(v) < 1 ? 2 : 1)}`);
   let stmt = "income", per = "annual";
   function finTable() {
     $("fin-table").innerHTML = `<thead><tr><th>USD billions</th>${P.fin.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
@@ -335,8 +335,8 @@
   function finChart() {
     const a = per === "annual", rows = P.fin.rows.income;
     bars($("fin-chart"), a ? P.fin.cols : P.qtr.cols, [
-      { name: "Revenue", v: a ? rows[0][1] : P.qtr.rev, color: "var(--teal)" },
-      { name: "Net income", v: a ? rows[4][1] : P.qtr.ni, color: "var(--up)" },
+      { name: "Revenue", v: (a ? rows[0][1] : P.qtr.rev).map((v) => v ?? 0), color: "var(--teal)" },
+      { name: "Net income", v: (a ? rows[4][1] : P.qtr.ni).map((v) => v ?? 0), color: "var(--up)" },
     ], bfmt);
     document.querySelectorAll("#fin-period [data-per]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.per === per));
   }
@@ -359,7 +359,7 @@
     earnings: () => epsChart($("eps-chart")),
     dividends: () => D && bars($("div-chart"), D.hist.lbl, [{ name: "Dividends per share", v: D.hist.v, color: "var(--teal)" }], (v) => `$${v.toFixed(2)}`),
     valuation: () => {
-      if (!V.pe) return;
+      if (!V.pe || V.noChart) return;
       const s = peSeries(), lo = Math.floor(Math.min(...s) / 5) * 5, hi = Math.ceil(Math.max(...s) / 5) * 5;
       const ticks = []; for (let t = lo; t <= hi; t += hi - lo > 40 ? 10 : 5) ticks.push(t);
       line($("pe-chart"), s.map((_, i) => (i % 12 === 11 ? String(2022 + Math.floor(i / 12)) : "")), s, { min: lo, max: hi, ticks, tick: (v) => `${v.toFixed(0)}x`, ref: V.pe5, maxLabels: 60 });

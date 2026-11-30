@@ -1,0 +1,5 @@
+[{"symbol":"AAPL","date":"2027-01-29","epsActual":null,"epsEstimated":2.61,"revenueActual":null,"revenueEstimated":138400000000},
+ {"symbol":"AAPL","date":"2026-10-29","epsActual":1.98,"epsEstimated":1.91,"revenueActual":109900000000,"revenueEstimated":108600000000},
+ {"symbol":"AAPL","date":"2026-07-30","epsActual":1.82,"epsEstimated":1.75,"revenueActual":101200000000,"revenueEstimated":99800000000},
+ {"symbol":"AAPL","date":"2026-04-30","epsActual":1.71,"epsEstimated":1.73,"revenueActual":97100000000,"revenueEstimated":97900000000},
+ {"symbol":"AAPL","date":"2026-01-29","epsActual":2.52,"epsEstimated":2.41,"revenueActual":131400000000,"revenueEstimated":129800000000}]

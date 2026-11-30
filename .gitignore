@@ -1,1 +1,5 @@
 .DS_Store
+
+# Market data and API keys stay local (FMP free plan is personal use only)
+.env.local
+data/live/
